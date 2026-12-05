@@ -42,6 +42,10 @@ then remaining topics. No live content import is assumed from generated files.
 
 ## Iterative delivery workflow — agreed 2026-10-04
 
+Git preference updated 2026-10-25: agents must never create/amend commits or
+push to a remote. Provide the exact staging, commit, and push commands for the
+user to run. This rule is recorded in the root `AGENTS.md` for future sessions.
+
 Use this file as the project document; do not introduce a second `project.md`
 with competing context. Deliver one small, testable update at a time:
 
@@ -935,3 +939,79 @@ and the production build passed on 2026-10-25. This provides a fresh revision
 and visible evidence of which checkout Cloudflare uses; it does not establish
 that its connected branch/settings are correct. Keep unrelated seed SQL edits
 out of this commit. Cloudflare deployment success still requires verification.
+
+
+### Product update: timed pathway review — 2026-12-05
+
+Status: implemented in source; desktop/mobile acceptance and deployment pending.
+This is the first small app slice towards the requested automatic Anne workflow.
+
+- Pathway pages retain Study today and offer a separate 15-minute review.
+- The review uses the existing due-first per-pathway queue (up to 20 questions,
+  at most five new). It may finish early when the queue runs out. It is not yet
+  a cross-subject or adaptive-duration session.
+- A wall-clock countdown continues across backgrounded tabs. On reaching zero
+  the learner may continue or finish; Finish is disabled during an unfinished
+  review save. Previously recorded schedules and history are not altered by
+  the timer. Reloading the page starts a new timer; pause/resume is future work.
+- No pre-learning mode, automatic card insertion, priority ranking, offline
+  review sync, schema change or new authentication is included in this slice.
+- Tests in an isolated source copy: review timer unit test, existing 20 focused
+  daily-study/pathway/review tests, targeted ESLint, and production build passed.
+  No browser/device acceptance or deployed version is claimed.
+
+Manual test: in a pathway with ready cards choose 15-minute review; verify due
+questions appear first, the countdown updates on mobile and after backgrounding,
+and Finish review returns a summary without regrading a saved card. Check the
+original Study today link still works. An unfinished or failed save must be
+retried before Finish becomes available. Once checked, report feedback before
+starting the next app update.
+
+
+### Product update: mixed-subject 15-minute review — 2026-12-05
+
+Status: implemented in source; desktop/mobile acceptance and deployment pending.
+The learner reported trying the earlier timed pathway button and said it looked
+great; review-saving and mobile behaviour were not independently confirmed.
+
+- A 15-minute review button is available from the Knowledge hub. It combines
+  supported Java, React, TypeScript, JavaScript, CSS, HTML and Guice projects.
+  Other personal projects are excluded by an exact name allowlist.
+- Valid multiple-choice cards are selected across their decks: due reviews
+  oldest first, followed by up to five new cards, at most 20 total. Prepared
+  legacy questions without concept links are included. Review history is read
+  by card ID so a previously reviewed Again card is not misclassified as new.
+- Pending review saves from selected decks are restored using existing recovery
+  logic. The wall-clock timer and finish button use the previous update. The
+  queue may finish before 15 minutes; importance ranking, adaptive duration,
+  offline sync and true pause/resume are not implemented.
+- The app reads the selected data and writes reviews only via the existing
+  review saver. No schema change, card import or schedule reset is included.
+- Tests in an isolated source copy: build, focused queue/persistence/timer tests
+  including mixed-review tests and targeted ESLint. Browser/device testing and
+  deployment remain pending. No live data was modified by automated tests.
+
+Manual test: from the Knowledge hub choose 15-minute review. Verify due cards
+from relevant subjects appear, unrelated projects do not, and the countdown
+works on desktop and phone. Confirm a submitted answer saves once; Stop or
+Finish must not regrade. Check the existing pathway Study today flow still
+works. An empty queue should explain the state. Report results before the next
+Anne app update. Questions answered in this test alter normal review schedules.
+
+### Product update: 10-minute pre-learning preview — 2026-12-05
+
+Status: implemented in source; user/device acceptance and deployment pending.
+The learner reported pushing an earlier version and waiting on deployment; this
+new change is not yet committed or deployed.
+
+- Knowledge hub offers a 10-minute topic preview. Choose a learning subject,
+  topic and optionally concept; prepared MCQs are prioritised unseen first.
+- Answers show explanations, are held only in component state and do not write
+  review history or scheduling. It is exploratory, not a mastery assessment.
+- The wall-clock timer may be continued past zero; Finish is always available.
+  The queue can finish early and topics without prepared MCQs show an empty state.
+- Isolated copy passed production build, targeted lint, and seven focused queue,
+  timer and mixed-review tests. No live data was written during tests.
+- Manual test on desktop and phone: pick a topic, answer and finish, check feedback
+  and timer, finish, then verify no schedule/history change. Test empty topics.
+  Ask for feedback before the next Anne app update.

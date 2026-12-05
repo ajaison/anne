@@ -71,12 +71,18 @@ const KnowledgeApp = () => {
         <div className="knowledge-container">
             <header className="knowledge-header">
                 <div className="header-top">
-                    <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
                         <button className="back-button" onClick={() => navigate('/')}>
                             <ArrowLeft size={20} /> Back to Hub
                         </button>
                         <button className="back-button" onClick={() => navigate('/knowledge/stats')}>
                             Stats Hub
+                        </button>
+                        <button className="back-button" onClick={() => navigate('/knowledge/review?duration=15')}>
+                            15-minute review
+                        </button>
+                        <button className="back-button" onClick={() => navigate('/knowledge/prelearn')}>
+                            10-minute preview
                         </button>
                     </div>
                     <div className="search-bar">

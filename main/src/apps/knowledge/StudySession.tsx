@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Loader, Flame, Zap, ChevronLeft } from 'lucide-react';
 import { supabase } from './services/supabase';
@@ -17,6 +17,9 @@ import { conceptUrl, topicUrl, getPathway } from './curricula/pathways';
 import { loadPathwayData } from './services/pathways';
 import { resolvePathwayTopics } from './services/pathwayProgress';
 import { dailyStudyQueue, DAILY_SESSION_LIMIT } from './services/dailyStudy';
+import { formatReviewTime, remainingReviewSeconds } from './services/reviewTimer';
+import { mixedStudyQueue } from './services/mixedReview';
+import { loadMixedStudyData } from './services/mixedReviewData';
 import { FlashcardContent } from './components/FlashcardContent';
 import MultipleChoiceCard from './components/MultipleChoiceCard';
 import FillBlankCard from './components/FillBlankCard';
@@ -29,11 +32,13 @@ const RATINGS: ReviewRating[] = ['again', 'hard', 'good', 'easy'];
 
 const StudySession = () => {
   const { deckId, projectId, pathwayId } = useParams<{ deckId: string; projectId: string; pathwayId: string }>();
-  const daily = !!projectId;
+  const mixed = useLocation().pathname === '/knowledge/review';
+  const daily = !!projectId || mixed;
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const timedReview = daily && searchParams.get('duration') === '15';
   const conceptId = searchParams.get('conceptId');
-  const backPath = daily ? `/knowledge/project/${projectId}/pathway/${pathwayId}` : conceptId ? (searchParams.get('returnToConcept') === '1'
+  const backPath = mixed ? '/knowledge' : daily ? `/knowledge/project/${projectId}/pathway/${pathwayId}` : conceptId ? (searchParams.get('returnToConcept') === '1'
     ? conceptUrl(deckId!, conceptId, searchParams.get('pathway'))
     : topicUrl(deckId!, searchParams.get('pathway'))) : `/knowledge/deck/${deckId}`;
 
@@ -57,11 +62,22 @@ const StudySession = () => {
   const [pendingReview, setPendingReview] = useState<ReviewAttempt | undefined>();
   const [online, setOnline] = useState(navigator.onLine);
   const [sessionRun, setSessionRun] = useState(0);
+  const [timerStartedAt, setTimerStartedAt] = useState(() => Date.now());
+  const [timerNow, setTimerNow] = useState(() => Date.now());
   const saverRef = useRef<ReturnType<typeof makeReviewSaver> | null>(null);
   const saversRef = useRef(new Map<string, ReturnType<typeof makeReviewSaver>>());
   const [dailyDecks, setDailyDecks] = useState<Deck[]>([]);
   const [dailyTitle, setDailyTitle] = useState('');
   const [dailyNote, setDailyNote] = useState('');
+
+  useEffect(() => {
+    if (!timedReview) return;
+    const start = Date.now();
+    setTimerStartedAt(start);
+    setTimerNow(start);
+    const timer = window.setInterval(() => setTimerNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [timedReview, sessionRun]);
 
   useEffect(() => {
     const updateOnline = () => setOnline(navigator.onLine);
@@ -76,7 +92,7 @@ const StudySession = () => {
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
-      if (!deckId && !projectId) return;
+      if (!deckId && !projectId && !mixed) return;
       setLoading(true);
       setLoadError(null);
       setSaveError(null);
@@ -92,16 +108,27 @@ const StudySession = () => {
       setXpFlash(null);
       try {
         if (daily) {
-          if (!navigator.onLine) throw new Error('Reconnect to load Study today.');
-          const pathway = getPathway(pathwayId);
-          if (!pathway || !projectId) throw new Error('This pathway could not be found.');
-          const data = await loadPathwayData(projectId);
+          if (!navigator.onLine) throw new Error('Reconnect to load your review.');
+          let decks: Deck[];
+          let queue: ReturnType<typeof mixedStudyQueue>;
+          let title: string;
+          if (mixed) {
+            const data = await loadMixedStudyData();
+            decks = data.decks;
+            queue = mixedStudyQueue(data);
+            title = 'Mixed subjects · 15-minute review';
+          } else {
+            const pathway = getPathway(pathwayId);
+            if (!pathway || !projectId) throw new Error('This pathway could not be found.');
+            const data = await loadPathwayData(projectId);
+            decks = resolvePathwayTopics(pathway, data.decks, projectId).flatMap(topic => topic.decks);
+            queue = dailyStudyQueue(pathway, projectId, data.decks, data.concepts, data.cards, data.reviews);
+            title = `${data.project.name} · Study today`;
+          }
           if (cancelled) return;
-          const decks = resolvePathwayTopics(pathway, data.decks, projectId).flatMap(topic => topic.decks);
           const savers = new Map(decks.map(deck => [deck.id, makeReviewSaver(deck.id)]));
           const pending = [...savers.values()].map(saver => saver.getPending()).filter((item): item is ReviewAttempt => !!item)
             .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
-          const queue = dailyStudyQueue(pathway, projectId, data.decks, data.concepts, data.cards, data.reviews);
           const pendingIds = new Set(pending.map(item => item.card.id));
           // Retain every unfinished save even in an exceptional backlog; otherwise
           // restored reviews occupy slots within the normal session limit.
@@ -111,9 +138,9 @@ const StudySession = () => {
           saverRef.current = sessionCards.length ? savers.get(sessionCards[0].deck_id)! : null;
           setDeck(null);
           setDailyDecks(decks);
-          setDailyTitle(`${data.project.name} · Study today`);
+          setDailyTitle(title);
           setDailyNote(pending.length ? 'Finish saving your restored reviews before continuing today’s session.' :
-            `${queue.dueCount} due reviews · ${queue.newCount} new questions${queue.remainingDue ? ` · ${queue.remainingDue} more reviews remain` : ''}`);
+            `${queue.dueCount} due reviews · ${queue.newCount} new questions${queue.remainingDue ? ` · ${queue.remainingDue} more reviews remain` : ''}${mixed ? ' · Up to 20 questions; the queue may finish before 15 minutes.' : ''}`);
           setPendingReview(pending[0]);
           if (pending.length) setSaveError('An unfinished review was restored. Retry to save its original result.');
           setCards(sessionCards);
@@ -166,9 +193,10 @@ const StudySession = () => {
     };
     void load();
     return () => { cancelled = true; };
-  }, [deckId, conceptId, sessionRun, projectId, pathwayId, daily]);
+  }, [deckId, conceptId, sessionRun, projectId, pathwayId, daily, mixed]);
 
   const activeCard = cards[currentIndex];
+  const secondsRemaining = remainingReviewSeconds(timerStartedAt, timerNow);
   const currentMode: StudyMode = resolveStudyMode(activeCard?.card_type);
   const recordedResult = cardResults.find(result => result.card.id === activeCard?.id);
   const displayedResult = recordedResult ?? pendingReview?.result;
@@ -270,7 +298,7 @@ const StudySession = () => {
     <SessionSummary
       result={sessionResult}
       deckName={daily ? dailyTitle : deck?.name || 'Deck'}
-      backLabel={daily ? 'Back to pathway' : undefined}
+      backLabel={mixed ? 'Back to knowledge' : daily ? 'Back to pathway' : undefined}
       againLabel={daily ? 'Next session' : undefined}
       onStudyAgain={() => {
         setSessionRun(previous => previous + 1);
@@ -285,7 +313,7 @@ const StudySession = () => {
       <button className="primary-btn" onClick={() => setSessionRun(previous => previous + 1)}>Retry loading</button>
       <button className="close-btn" disabled={saving} onClick={() => {
               if (!saverRef.current?.isBusy()) navigate(backPath);
-            }}>{daily ? 'Back to pathway' : 'Back to Deck'}</button>
+            }}>{mixed ? 'Back to knowledge' : daily ? 'Back to pathway' : 'Back to Deck'}</button>
     </div>
   );
 
@@ -294,7 +322,7 @@ const StudySession = () => {
     <div className="study-container empty">
       <h2>{daily ? 'You’re caught up on ready questions.' : 'No cards found. Add some knowledge first!'}</h2>
       {daily && <p>There are no due reviews or new ready questions right now. Open a topic for extra practice, or add more questions.</p>}
-      <button className="primary-btn" onClick={() => navigate(backPath)}>{daily ? 'Back to pathway' : 'Back to Deck'}</button>
+      <button className="primary-btn" onClick={() => navigate(backPath)}>{mixed ? 'Back to knowledge' : daily ? 'Back to pathway' : 'Back to Deck'}</button>
     </div>
   );
 
@@ -334,6 +362,9 @@ const StudySession = () => {
         </div>
 
         <div className="study-progress-wrapper">
+          {timedReview && <div className="progress-text" role="timer" aria-label="Time remaining">
+            {secondsRemaining ? `${formatReviewTime(secondsRemaining)} remaining` : '15 minutes complete — continue or finish when ready.'}
+          </div>}
           <div className="progress-text">Card {currentIndex + 1} of {cards.length}</div>
           <div className="progress-bar-bg">
             <motion.div className="progress-bar-fill" animate={{ width: `${progress}%` }} />
@@ -360,6 +391,7 @@ const StudySession = () => {
       {daily && <div className="study-save-notice">
         <strong>{dailyTitle}</strong><p>{dailyNote}</p>
         <p>Topic: {dailyDecks.find(deck => deck.id === activeCard.deck_id)?.name ?? 'Restored review'}</p>
+        {timedReview && <button className="close-btn" disabled={saving || !!pendingReview} onClick={() => setFinished(true)}>Finish review</button>}
       </div>}
       <div className="study-mode-badge">
         {currentMode === 'multiple_choice' && '🎯 Multiple Choice'}

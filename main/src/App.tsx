@@ -8,6 +8,7 @@ import TopicView from './apps/knowledge/TopicView';
 import PathwayView from './apps/knowledge/PathwayView';
 import ConceptView from './apps/knowledge/ConceptView';
 import StudySession from './apps/knowledge/StudySession';
+import PrelearningSession from './apps/knowledge/PrelearningSession';
 import StatsView from './apps/knowledge/StatsView';
 
 const App = () => {
@@ -18,6 +19,8 @@ const App = () => {
 
         {/* Knowledge App Routes */}
         <Route path="/knowledge" element={<KnowledgeApp />} />
+        <Route path="/knowledge/review" element={<StudySession />} />
+        <Route path="/knowledge/prelearn" element={<PrelearningSession />} />
         <Route path="/knowledge/project/:projectId" element={<ProjectView />} />
         <Route path="/knowledge/project/:projectId/pathway/:pathwayId" element={<PathwayView />} />
         <Route path="/knowledge/project/:projectId/pathway/:pathwayId/study" element={<StudySession />} />

@@ -93,6 +93,9 @@ const PathwayView = () => {
             <Link className="study-btn" to={`/knowledge/project/${projectId}/pathway/${pathway.id}/study`}>
               <BookOpen size={18} /> Study today
             </Link>
+            <Link className="study-btn" to={`/knowledge/project/${projectId}/pathway/${pathway.id}/study?duration=15`}>
+              <BookOpen size={18} /> 15-minute review
+            </Link>
             {!!missingTopics && <button className="study-btn" disabled={busy} onClick={() => void setup()}>
               <Plus size={18} /> {busy ? 'Setting up…' : `Set up ${missingTopics === topics.length ? 'topics' : 'remaining topics'}`}
             </button>}
@@ -103,7 +106,7 @@ const PathwayView = () => {
           {today && <p className="pathway-note">{today.cards.length
             ? `Your next session: ${today.dueCount} due reviews + ${today.newCount} new questions.${today.remainingDue ? ` ${today.remainingDue} more reviews remain after this session.` : ''}`
             : 'No due reviews or new ready questions. You can still open a topic for extra practice.'}
-            {' '}Sessions contain up to 20 questions, including at most 5 new questions.</p>}
+            {' '}Sessions contain up to 20 questions, including at most 5 new questions. The 15-minute review uses the same queue and may finish early if fewer questions are ready.</p>}
           {!data.concepts.length && <p className="pathway-note">Start by setting up the topics. Open Collections or another topic, add concepts, then link multiple-choice questions to practise.</p>}
           {Array.from(new Set(topics.map(topic => topic.section))).map(section =>
             <section key={section} className="pathway-section">

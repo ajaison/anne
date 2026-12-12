@@ -4,10 +4,19 @@
   "next": {
     "track": "React / TypeScript",
     "skill": "Required component props",
-    "action": "Temporarily remove a required prop, inspect the editor message, then restore it."
+    "action": "Temporarily remove a required prop, inspect the editor message, then restore it.",
+    "file": "frontend/src/App.tsx",
+    "command": "npm run dev",
+    "refresher": "An interface describes the props a component requires."
   },
-  "retention": "Not yet measured",
-  "certification": "Not yet assessed",
+  "retention": {
+    "status": "Not yet measured",
+    "detail": "All 16 learning cards were verified in Anne. Delayed retention has yet to be measured."
+  },
+  "certification": {
+    "status": "Not yet assessed",
+    "detail": "Readiness needs independent, timed React, JavaScript and CSS practice; no exam date is set."
+  },
   "groups": [
     {
       "track": "React",
@@ -31,7 +40,8 @@
         {
           "name": "Separate component instances receive their own props",
           "coverage": "covered",
-          "independent": false
+          "independent": false,
+          "note": "Correct next-day explanation; coding with support, independent implementation unverified."
         },
         {
           "name": "Component purity",
@@ -945,27 +955,32 @@
         {
           "name": "Integer division rounds towards zero",
           "coverage": "covered",
-          "independent": false
+          "independent": false,
+          "note": "Correct prediction after instruction; print syntax required a hint. Tutor verified saved code."
         },
         {
           "name": "Division result depends on operand types",
           "coverage": "covered",
-          "independent": false
+          "independent": false,
+          "note": "Correct predictions and mixed-type code after a worked example; delayed retention not assessed."
         },
         {
           "name": "Integer remainder for positive operands",
           "coverage": "covered",
-          "independent": false
+          "independent": false,
+          "note": "Correct % expression and reported output after a print syntax hint; negative case was taught but not attempted."
         },
         {
           "name": "Assigning an int copies its current value",
           "coverage": "covered",
-          "independent": false
+          "independent": false,
+          "note": "Correct explanation and reproduced taught example; independent variation not attempted."
         },
         {
           "name": "Copying and reassigning array references",
           "coverage": "covered",
-          "independent": false
+          "independent": false,
+          "note": "Shared-array code verified; conceptual reassignment corrected and then recalled. Independent variation and delayed recall remain unverified."
         }
       ]
     },
@@ -1528,52 +1543,72 @@
         {
           "name": "Linked Bindings",
           "coverage": "not_started",
-          "independent": false
+          "independent": false,
+          "note": "Build an example, debug a separate problem, and discuss trade-offs; see GUICE.md.",
+          "url": "https://github.com/google/guice/wiki/LinkedBindings"
         },
         {
           "name": "Binding Annotations",
           "coverage": "not_started",
-          "independent": false
+          "independent": false,
+          "note": "Build an example, debug a separate problem, and discuss trade-offs; see GUICE.md.",
+          "url": "https://github.com/google/guice/wiki/BindingAnnotations"
         },
         {
           "name": "Instance Bindings",
           "coverage": "not_started",
-          "independent": false
+          "independent": false,
+          "note": "Build an example, debug a separate problem, and discuss trade-offs; see GUICE.md.",
+          "url": "https://github.com/google/guice/wiki/InstanceBindings"
         },
         {
           "name": "@Provides Methods",
           "coverage": "not_started",
-          "independent": false
+          "independent": false,
+          "note": "Build an example, debug a separate problem, and discuss trade-offs; see GUICE.md.",
+          "url": "https://github.com/google/guice/wiki/ProvidesMethods"
         },
         {
           "name": "Provider Bindings",
           "coverage": "not_started",
-          "independent": false
+          "independent": false,
+          "note": "Build an example, debug a separate problem, and discuss trade-offs; see GUICE.md.",
+          "url": "https://github.com/google/guice/wiki/ProviderBindings"
         },
         {
           "name": "Untargeted Bindings",
           "coverage": "not_started",
-          "independent": false
+          "independent": false,
+          "note": "Build an example, debug a separate problem, and discuss trade-offs; see GUICE.md.",
+          "url": "https://github.com/google/guice/wiki/UntargettedBindings"
         },
         {
           "name": "Constructor Bindings",
           "coverage": "not_started",
-          "independent": false
+          "independent": false,
+          "note": "Build an example, debug a separate problem, and discuss trade-offs; see GUICE.md.",
+          "url": "https://github.com/google/guice/wiki/ToConstructorBindings"
         },
         {
           "name": "Built-in Bindings",
           "coverage": "not_started",
-          "independent": false
+          "independent": false,
+          "note": "Build an example, debug a separate problem, and discuss trade-offs; see GUICE.md.",
+          "url": "https://github.com/google/guice/wiki/BuiltInBindings"
         },
         {
           "name": "Just-In-Time Bindings",
           "coverage": "not_started",
-          "independent": false
+          "independent": false,
+          "note": "Build an example, debug a separate problem, and discuss trade-offs; see GUICE.md.",
+          "url": "https://github.com/google/guice/wiki/JustInTimeBindings"
         },
         {
           "name": "Multibindings",
           "coverage": "not_started",
-          "independent": false
+          "independent": false,
+          "note": "Build an example, debug a separate problem, and discuss trade-offs; see GUICE.md.",
+          "url": "https://github.com/google/guice/wiki/Multibindings"
         }
       ]
     },
@@ -1908,27 +1943,33 @@
   "habits": [
     {
       "name": "Start with five minutes",
-      "status": "Started 4 Nov; duration not measured"
+      "status": "Started 4 Nov; duration not measured",
+      "detail": "Open the prepared task and begin before planning."
     },
     {
       "name": "Three flexible sessions",
-      "status": "Planned"
+      "status": "Planned",
+      "detail": "Aim for two frontend hours and one Java hour a week. A fourth hour is optional."
     },
     {
       "name": "Practise without an AI solution first",
-      "status": "Attempted 4 Nov; hint used"
+      "status": "Attempted 4 Nov; hint used",
+      "detail": "Attempt, reason and test; ask for hints as needed."
     },
     {
       "name": "Review in Anne",
-      "status": "Not recorded"
+      "status": "Not recorded",
+      "detail": "Practise due questions after getting started."
     },
     {
       "name": "Keep a short session record",
-      "status": "Recorded 4 Nov"
+      "status": "Recorded 4 Nov",
+      "detail": "Capture evidence and prepare the next task at the end."
     },
     {
       "name": "Weekly mixed review",
-      "status": "Not recorded"
+      "status": "Not recorded",
+      "detail": "Revisit frontend and Java; adjust the next week."
     }
   ],
   "sessions": [

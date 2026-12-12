@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Plus, Folder, Search, Loader, Trash2 } from 'lucide-react';
 import { fetchProjects, createProject, deleteProject } from './services/supabase';
 import type { Project } from './types';
+import { pathwayForProject } from './curricula/pathways';
 import './KnowledgeApp.css';
 
 const KnowledgeApp = () => {
@@ -70,12 +71,20 @@ const KnowledgeApp = () => {
         <div className="knowledge-container">
             <header className="knowledge-header">
                 <div className="header-top">
-                    <button className="back-button" onClick={() => navigate('/')}>
-                        <ArrowLeft size={20} /> Back to Hub
-                    </button>
-                    <button className="back-button" onClick={() => navigate('/knowledge/stats')}>
-                        Stats Hub
-                    </button>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+                        <button className="back-button" onClick={() => navigate('/')}>
+                            <ArrowLeft size={20} /> Back to Hub
+                        </button>
+                        <button className="back-button" onClick={() => navigate('/knowledge/stats')}>
+                            Stats Hub
+                        </button>
+                        <button className="back-button" onClick={() => navigate('/knowledge/review?duration=15')}>
+                            15-minute review
+                        </button>
+                        <button className="back-button" onClick={() => navigate('/knowledge/prelearn')}>
+                            10-minute preview
+                        </button>
+                    </div>
                     <div className="search-bar">
                         <Search size={18} className="search-icon" />
                         <input 
@@ -130,7 +139,10 @@ const KnowledgeApp = () => {
                             <div 
                                 key={project.id} 
                                 className="project-card"
-                                onClick={() => navigate(`/knowledge/project/${project.id}`)}
+                                onClick={() => {
+                                    const pathway = pathwayForProject(project.name);
+                                    navigate(`/knowledge/project/${project.id}${pathway ? `/pathway/${pathway.id}` : ''}`);
+                                }}
                             >
                                 <Folder className="project-icon" size={24} />
                                 <div className="project-info">
@@ -138,6 +150,7 @@ const KnowledgeApp = () => {
                                     <p>{project.description || "No description provided."}</p>
                                 </div>
                                 <div className="card-footer">
+                                    {pathwayForProject(project.name) && <span className="deck-tag">Learning pathway</span>}
                                     <span className="date-badge">Created {new Date(project.created_at).toLocaleDateString()}</span>
                                     <button 
                                         className="delete-card-btn" 

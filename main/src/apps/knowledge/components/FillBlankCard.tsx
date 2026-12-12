@@ -1,6 +1,6 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { CheckCircle2, XCircle, ArrowRight } from 'lucide-react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
@@ -8,6 +8,7 @@ interface FillBlankCardProps {
   question: string;
   answer: string;
   onResult: (correct: boolean) => void;
+  disabled?: boolean;
 }
 
 // Java keywords prioritised for blanking
@@ -58,12 +59,10 @@ const applyBlank = (answer: string, token: string): string => {
 
 /** Generate word chip options — correct + 3 similar distractors */
 const generateChips = (token: string): string[] => {
-  // Find related Java keywords for plausible distractors
   const idx = JAVA_KEYWORDS.indexOf(token);
   let pool: string[] = [];
 
   if (idx !== -1) {
-    // Pick nearby keywords for close distractors
     const start = Math.max(0, idx - 5);
     pool = JAVA_KEYWORDS.slice(start, start + 8).filter(k => k !== token);
   } else {
@@ -74,7 +73,7 @@ const generateChips = (token: string): string[] => {
   return [...distractors, token].sort(() => Math.random() - 0.5);
 };
 
-const FillBlankCard: React.FC<FillBlankCardProps> = ({ question, answer, onResult }) => {
+const FillBlankCard: React.FC<FillBlankCardProps> = ({ question, answer, onResult, disabled = false }) => {
   const blankToken = useMemo(() => extractBlankToken(answer), [answer]);
   const blankedAnswer = useMemo(() => applyBlank(answer, blankToken), [answer, blankToken]);
   const chips = useMemo(() => generateChips(blankToken), [blankToken]);
@@ -83,12 +82,26 @@ const FillBlankCard: React.FC<FillBlankCardProps> = ({ question, answer, onResul
   const [revealed, setRevealed] = useState(false);
 
   const handleChipSelect = (chip: string) => {
-    if (revealed) return;
+    if (revealed || disabled) return;
     setSelected(chip);
     setRevealed(true);
-    const isCorrect = chip === blankToken;
-    setTimeout(() => onResult(isCorrect), isCorrect ? 1000 : 2000);
   };
+
+  const handleNext = () => {
+    if (!selected || disabled) return;
+    onResult(selected === blankToken);
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (revealed && selected && !disabled && !e.repeat && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        onResult(selected === blankToken);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [revealed, selected, blankToken, disabled, onResult]);
 
   const getChipState = (chip: string) => {
     if (!revealed) return 'idle';
@@ -97,7 +110,6 @@ const FillBlankCard: React.FC<FillBlankCardProps> = ({ question, answer, onResul
     return 'dim';
   };
 
-  // Render the blanked answer as a code block with ___ as the blank slot
   const codeWithSlot = blankedAnswer.replace('___', '[  ?  ]');
 
   return (
@@ -136,7 +148,7 @@ const FillBlankCard: React.FC<FillBlankCardProps> = ({ question, answer, onResul
               whileHover={!revealed ? { scale: 1.05, y: -3 } : {}}
               animate={state === 'wrong' ? { x: [0, -8, 8, -6, 6, 0] } : {}}
               transition={state === 'wrong' ? { duration: 0.35 } : {}}
-              disabled={revealed}
+              disabled={revealed || disabled}
             >
               {chip}
             </motion.button>
@@ -147,15 +159,21 @@ const FillBlankCard: React.FC<FillBlankCardProps> = ({ question, answer, onResul
       <AnimatePresence>
         {revealed && (
           <motion.div
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`fb-result ${selected === blankToken ? 'fb-result--correct' : 'fb-result--wrong'}`}
+            className="fb-result-wrapper"
           >
-            {selected === blankToken ? (
-              <><CheckCircle2 size={20} /> Correct! The answer is <strong>{blankToken}</strong></>
-            ) : (
-              <><XCircle size={20} /> The correct answer was <strong>{blankToken}</strong></>
-            )}
+            <div className={`fb-result ${selected === blankToken ? 'fb-result--correct' : 'fb-result--wrong'}`}>
+              {selected === blankToken ? (
+                <><CheckCircle2 size={20} /> Correct! The answer is <strong>{blankToken}</strong></>
+              ) : (
+                <><XCircle size={20} /> The correct answer was <strong>{blankToken}</strong></>
+              )}
+            </div>
+
+            <button className="primary-btn fb-next-btn" onClick={handleNext} disabled={disabled}>
+              Next Question <ArrowRight size={18} />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

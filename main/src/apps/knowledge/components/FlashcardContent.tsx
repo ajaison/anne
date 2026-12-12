@@ -30,7 +30,7 @@ const CopyableCodeBlock = ({ code, language }: { code: string; language: string 
         </button>
       </div>
       <SyntaxHighlighter
-        style={vscDarkPlus as any}
+        style={vscDarkPlus}
         language={language}
         PreTag="div"
         showLineNumbers={true}
@@ -59,13 +59,15 @@ export const FlashcardContent: React.FC<FlashcardContentProps> = ({ content, for
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       components={{
-        code({ node, inline, className, children, ...props }: any) {
+        code({ className, children, ...props }) {
           const match = /language-(\w+)/.exec(className || '');
-          // Default to java if no language specified and it looks like code
           const language = match ? match[1] : 'java';
+          const rawCode = String(children);
+          const codeString = rawCode.replace(/\n$/, '');
+          const isBlock = !!match || rawCode.includes('\n');
 
-          return !inline && match ? (
-            <CopyableCodeBlock code={String(children).replace(/\n$/, '')} language={language} />
+          return isBlock ? (
+            <CopyableCodeBlock code={codeString} language={language} />
           ) : (
             <code className={`inline-code ${className || ''}`} {...props}>
               {children}
@@ -78,4 +80,3 @@ export const FlashcardContent: React.FC<FlashcardContentProps> = ({ content, for
     </ReactMarkdown>
   );
 };
-

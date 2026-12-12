@@ -1,12 +1,13 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, XCircle, Send } from 'lucide-react';
+import { CheckCircle2, XCircle, Send, ArrowRight } from 'lucide-react';
 import { FlashcardContent } from './FlashcardContent';
 
 interface TypeAnswerCardProps {
   question: string;
   answer: string;
   onResult: (correct: boolean) => void;
+  disabled?: boolean;
 }
 
 /** Normalise answer text: strip markdown, lowercase, trim */
@@ -38,7 +39,7 @@ const fuzzyMatch = (input: string, target: string): boolean => {
   return dp[a.length][b.length] <= maxDist;
 };
 
-const TypeAnswerCard: React.FC<TypeAnswerCardProps> = ({ question, answer, onResult }) => {
+const TypeAnswerCard: React.FC<TypeAnswerCardProps> = ({ question, answer, onResult, disabled = false }) => {
   const [typed, setTyped] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
@@ -46,16 +47,31 @@ const TypeAnswerCard: React.FC<TypeAnswerCardProps> = ({ question, answer, onRes
 
   const handleSubmit = (e?: React.FormEvent) => {
     e?.preventDefault();
-    if (!typed.trim() || submitted) return;
+    if (!typed.trim() || submitted || disabled) return;
 
     const correct = fuzzyMatch(typed, answer);
     setIsCorrect(correct);
     setSubmitted(true);
-    setTimeout(() => onResult(correct), correct ? 1200 : 2500);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') handleSubmit();
+  const handleNext = () => {
+    if (!submitted || disabled) return;
+    onResult(isCorrect);
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (submitted && !disabled && !e.repeat && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        onResult(isCorrect);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [submitted, isCorrect, disabled, onResult]);
+
+  const handleInputKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !submitted) handleSubmit();
   };
 
   return (
@@ -73,13 +89,13 @@ const TypeAnswerCard: React.FC<TypeAnswerCardProps> = ({ question, answer, onRes
             placeholder="Type your answer..."
             value={typed}
             onChange={e => setTyped(e.target.value)}
-            onKeyDown={handleKeyDown}
-            disabled={submitted}
+            onKeyDown={handleInputKeyDown}
+            disabled={submitted || disabled}
             autoFocus
             autoComplete="off"
             spellCheck={false}
           />
-          <button type="submit" className="ta-submit-btn" disabled={!typed.trim() || submitted}>
+          <button type="submit" className="ta-submit-btn" disabled={!typed.trim() || submitted || disabled}>
             <Send size={18} />
           </button>
         </div>
@@ -88,32 +104,38 @@ const TypeAnswerCard: React.FC<TypeAnswerCardProps> = ({ question, answer, onRes
       <AnimatePresence>
         {submitted && (
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`ta-result ${isCorrect ? 'ta-result--correct' : 'ta-result--wrong'}`}
+            className="ta-result-wrapper"
           >
-            {isCorrect ? (
-              <div className="ta-result-inner">
-                <CheckCircle2 size={22} />
-                <span>Correct!</span>
-              </div>
-            ) : (
-              <div className="ta-result-inner">
-                <XCircle size={22} />
-                <div className="ta-diff">
-                  <div className="ta-diff-row">
-                    <span className="ta-diff-label">You wrote:</span>
-                    <span className="ta-diff-wrong">{typed}</span>
-                  </div>
-                  <div className="ta-diff-row">
-                    <span className="ta-diff-label">Correct answer:</span>
-                    <span className="ta-diff-correct">
-                      <FlashcardContent content={answer} />
-                    </span>
+            <div className={`ta-result ${isCorrect ? 'ta-result--correct' : 'ta-result--wrong'}`}>
+              {isCorrect ? (
+                <div className="ta-result-inner">
+                  <CheckCircle2 size={22} />
+                  <span>Correct!</span>
+                </div>
+              ) : (
+                <div className="ta-result-inner">
+                  <XCircle size={22} />
+                  <div className="ta-diff">
+                    <div className="ta-diff-row">
+                      <span className="ta-diff-label">You wrote:</span>
+                      <span className="ta-diff-wrong">{typed}</span>
+                    </div>
+                    <div className="ta-diff-row">
+                      <span className="ta-diff-label">Correct answer:</span>
+                      <span className="ta-diff-correct">
+                        <FlashcardContent content={answer} />
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
+
+            <button className="primary-btn ta-next-btn" onClick={handleNext} disabled={disabled}>
+              Next Question <ArrowRight size={18} />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

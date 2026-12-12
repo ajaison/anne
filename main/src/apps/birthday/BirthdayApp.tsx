@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
-import PasswordGate from './components/PasswordGate'
 import Dashboard from './components/Dashboard'
 import WordleGame from './games/WordleGame'
 import TriviaGame from './games/TriviaGame'
@@ -14,7 +13,6 @@ import './App.css'
 
 function BirthdayApp() {
   const navigate = useNavigate()
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [activeChallengeId, setActiveChallengeId] = useState<number | null>(null)
   const [challenges, setChallenges] = useState<Challenge[]>([
     { id: 1, title: 'Memory Wordle', description: 'Guess the special 5-letter word.', isCompleted: false, gameComponent: 'WordleGame' },
@@ -89,9 +87,7 @@ function BirthdayApp() {
 
   return (
     <div className="app-container">
-      {!isAuthenticated ? (
-        <PasswordGate onAuthenticated={() => setIsAuthenticated(true)} />
-      ) : activeChallengeId ? (
+      {activeChallengeId ? (
         renderActiveGame()
       ) : (
         <Dashboard

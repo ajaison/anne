@@ -1,72 +1,48 @@
-import { useState, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { CheckCircle2, XCircle, ArrowRight } from 'lucide-react';
 import { FlashcardContent } from './FlashcardContent';
 import type { Card } from '../types';
+import { authoredChoices, choiceProblem, displayChoice, splitChoiceAnswer } from '../services/multipleChoice';
 
 interface MultipleChoiceCardProps {
   card: Card;
-  allCards: Card[]; // Sibling cards used to generate distractors
+  onSkip: () => void;
   onResult: (correct: boolean) => void;
+  disabled?: boolean;
 }
 
-/** Pick N random items from array, excluding a specific value */
-const pickRandom = (arr: string[], exclude: string, count: number): string[] => {
-  const pool = arr.filter(v => v.trim() !== exclude.trim());
-  const shuffled = [...pool].sort(() => Math.random() - 0.5);
-  return shuffled.slice(0, count);
-};
-
-/** Strip markdown fences and trim for use as a choice label */
-const stripMarkdown = (text: string): string => {
-  return text
-    .replace(/```[\w]*\n?/g, '')
-    .replace(/`/g, '')
-    .replace(/\*\*/g, '')
-    .trim()
-    .split('\n')[0]  // First line only for choices
-    .slice(0, 120);
-};
-
-const MultipleChoiceCard: React.FC<MultipleChoiceCardProps> = ({ card, allCards, onResult }) => {
+const MultipleChoiceCard: React.FC<MultipleChoiceCardProps> = ({ card, onResult, onSkip, disabled = false }) => {
   const [selected, setSelected] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
-
-  const correctAnswer = stripMarkdown(card.answer);
-
-  const choices = useMemo(() => {
-    // Use authored distractors first, otherwise pull from sibling cards
-    let distractors: string[] = [];
-
-    if (card.distractors && card.distractors.length >= 3) {
-      distractors = card.distractors.slice(0, 3);
-    } else {
-      const siblingAnswers = allCards
-        .filter(c => c.id !== card.id)
-        .map(c => stripMarkdown(c.answer));
-      distractors = pickRandom(siblingAnswers, correctAnswer, 3);
-    }
-
-    // If we still don't have 3, pad with generic Java placeholders
-    const javaFallbacks = ['NullPointerException', 'void', 'static', 'final', 'synchronized', 'ArrayList', 'HashMap'];
-    while (distractors.length < 3) {
-      const fb = javaFallbacks.find(f => f !== correctAnswer && !distractors.includes(f));
-      if (fb) distractors.push(fb);
-      else break;
-    }
-
-    return [...distractors, correctAnswer].sort(() => Math.random() - 0.5);
-  }, [card.id]);
+  const [showUnreadyAnswer, setShowUnreadyAnswer] = useState(false);
+  const [choices] = useState(() => authoredChoices(card));
+  const content = splitChoiceAnswer(card.answer);
+  const correctAnswer = displayChoice(content.correctOption);
+  const problem = choiceProblem(card.answer, card.distractors);
 
   const handleSelect = (choice: string) => {
-    if (revealed) return;
+    if (revealed || disabled) return;
     setSelected(choice);
     setRevealed(true);
-
-    const isCorrect = choice === correctAnswer;
-    // Give a brief moment to see the result before advancing
-    setTimeout(() => onResult(isCorrect), isCorrect ? 1200 : 2200);
   };
+
+  const handleNext = () => {
+    if (!selected || disabled) return;
+    onResult(selected === correctAnswer);
+  };
+
+  // Keyboard Enter shortcut to advance after revealing
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (revealed && selected && !disabled && !e.repeat && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        onResult(selected === correctAnswer);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [revealed, selected, correctAnswer, disabled, onResult]);
 
   const getChoiceState = (choice: string) => {
     if (!revealed) return 'idle';
@@ -74,6 +50,20 @@ const MultipleChoiceCard: React.FC<MultipleChoiceCardProps> = ({ card, allCards,
     if (choice === selected) return 'wrong';
     return 'dim';
   };
+
+  if (problem) return (
+    <div className="mc-card">
+      <FlashcardContent content={card.question} />
+      <div className="study-save-notice" role="status">
+        <p>This card needs authored answer choices. {problem}</p>
+        <p>Use Edit card in the deck to prepare it for multiple-choice practice.</p>
+      </div>
+      {!showUnreadyAnswer ? (
+        <button className="show-btn" onClick={() => setShowUnreadyAnswer(true)}>View answer without grading</button>
+      ) : <FlashcardContent content={card.answer} />}
+      <button className="primary-btn" onClick={onSkip} disabled={disabled}>Skip unprepared card →</button>
+    </div>
+  );
 
   return (
     <div className="mc-card">
@@ -89,10 +79,10 @@ const MultipleChoiceCard: React.FC<MultipleChoiceCardProps> = ({ card, allCards,
               key={i}
               className={`mc-choice mc-choice--${state}`}
               onClick={() => handleSelect(choice)}
-              whileHover={!revealed ? { scale: 1.02, y: -2 } : {}}
+              whileHover={!revealed ? { scale: 1.01, y: -2 } : {}}
               animate={state === 'wrong' ? { x: [0, -10, 10, -8, 8, 0] } : {}}
               transition={state === 'wrong' ? { duration: 0.4 } : { duration: 0.15 }}
-              disabled={revealed}
+              disabled={revealed || disabled}
             >
               <span className="mc-choice-letter">{String.fromCharCode(65 + i)}</span>
               <span className="mc-choice-text">{choice}</span>
@@ -114,14 +104,29 @@ const MultipleChoiceCard: React.FC<MultipleChoiceCardProps> = ({ card, allCards,
       </div>
 
       <AnimatePresence>
-        {revealed && selected !== correctAnswer && (
+        {revealed && (
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mc-correction"
+            className="mc-explanation-wrapper"
           >
-            <strong>✅ Correct answer:</strong>
-            <div className="mc-correct-answer"><FlashcardContent content={card.answer} /></div>
+            <div className={`mc-correction ${selected === correctAnswer ? 'mc-correction--correct' : 'mc-correction--wrong'}`}>
+              <strong>{selected === correctAnswer ? '🎉 Correct!' : '❌ Incorrect'}</strong>
+              <div className="mc-correct-answer">
+                <p className="mc-answer-label">Correct answer</p>
+                <div className="mc-choice-text">{correctAnswer}</div>
+                {content.explanation && (
+                  <>
+                    <p className="mc-answer-label">Why?</p>
+                    <FlashcardContent content={content.explanation} />
+                  </>
+                )}
+              </div>
+            </div>
+
+            <button className="primary-btn mc-next-btn" onClick={handleNext} disabled={disabled}>
+              Next Question <ArrowRight size={18} />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

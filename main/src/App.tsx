@@ -1,3 +1,4 @@
+import LearningProgress from './apps/progress/LearningProgress';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AppUnlock from './apps/hub/AppUnlock';
 import HubDashboard from './apps/hub/HubDashboard';
@@ -17,6 +18,7 @@ const App = () => {
     <Router>
       <AppUnlock>
       <Routes>
+        <Route path="/progress" element={<LearningProgress />} />
         <Route path="/" element={<HubDashboard />} />
 
         {/* Knowledge App Routes */}

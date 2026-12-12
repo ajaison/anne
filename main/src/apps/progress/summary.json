@@ -1,0 +1,1944 @@
+{
+  "updated": "2026-12-12",
+  "goal": "By 31 December: build and explain a small local request screen, practise Java constructor injection, and complete one independent frontend review. Plan for three flexible hours a week.",
+  "next": {
+    "track": "React / TypeScript",
+    "skill": "Required component props",
+    "action": "Temporarily remove a required prop, inspect the editor message, then restore it."
+  },
+  "retention": "Not yet measured",
+  "certification": "Not yet assessed",
+  "groups": [
+    {
+      "track": "React",
+      "title": "React fundamentals and rendering",
+      "topics": [
+        {
+          "name": "Component model",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "JSX mechanics",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Props",
+          "coverage": "started",
+          "independent": false
+        },
+        {
+          "name": "Separate component instances receive their own props",
+          "coverage": "covered",
+          "independent": false
+        },
+        {
+          "name": "Component purity",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Rendering vs committing",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Component identity",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Keys and reconciliation",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "React",
+      "title": "State and interaction",
+      "topics": [
+        {
+          "name": "useState",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "State as a snapshot",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Event handlers and closures",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Queued state updates",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Batching",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Functional state updates",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Object/array immutability",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Preserving state",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Resetting state",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "React",
+      "title": "State architecture",
+      "topics": [
+        {
+          "name": "Controlled vs uncontrolled state",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Derived state",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Lifting state",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Choosing state ownership",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "useReducer",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Context",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Reducer + Context",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Avoiding unnecessary global state",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "React",
+      "title": "Effects",
+      "topics": [
+        {
+          "name": "What Effects are actually for",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Render vs event vs Effect",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Effect lifecycle",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Dependency arrays",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Referential equality in dependencies",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Cleanup",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Stale closures",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Async race conditions",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Strict Mode Effect behaviour",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Removing unnecessary Effects",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Synchronising with external systems",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "React",
+      "title": "Refs",
+      "topics": [
+        {
+          "name": "useRef",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Ref vs state",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "DOM refs",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Mutable values that should not trigger renders",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Imperative behaviour",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Ref lifecycle",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "React",
+      "title": "Reuse",
+      "topics": [
+        {
+          "name": "Custom hooks",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Hook composition",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Separating behaviour from presentation",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Component composition",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Designing reusable component APIs",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "React",
+      "title": "Modern React",
+      "topics": [
+        {
+          "name": "Error boundaries",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Suspense mental model",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Transitions",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Deferred UI",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Performance measurement",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Memoisation",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "When NOT to memoise",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "TypeScript",
+      "title": "Core type system",
+      "topics": [
+        {
+          "name": "Inference",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Primitive and object types",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Interfaces",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Structural typing",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Union types",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Intersection types",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Literal types",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "TypeScript",
+      "title": "Narrowing",
+      "topics": [
+        {
+          "name": "typeof",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "in",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "instanceof",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Control-flow analysis",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Discriminated unions",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Exhaustiveness",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "never",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "unknown vs any",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "User-defined type predicates",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "TypeScript",
+      "title": "Functions",
+      "topics": [
+        {
+          "name": "Function typing",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Optional parameters",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Rest parameters",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Function overloads",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Callback typing",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Generic functions",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "TypeScript",
+      "title": "Generics",
+      "topics": [
+        {
+          "name": "Generic inference",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Constraints",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "keyof",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Indexed access",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Generic defaults",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Variance concepts",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "TypeScript",
+      "title": "Type transformations",
+      "topics": [
+        {
+          "name": "Utility types",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Mapped types",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Conditional types",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "infer",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Template literal types",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "TypeScript",
+      "title": "Production TypeScript",
+      "topics": [
+        {
+          "name": "Modules",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Type-only imports",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "satisfies",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "declaration files",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "important tsconfig options",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "strictness",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "module resolution",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "typing API boundaries",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "generated API types",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "TypeScript",
+      "title": "React + TypeScript",
+      "topics": [
+        {
+          "name": "Component props",
+          "coverage": "started",
+          "independent": false
+        },
+        {
+          "name": "children",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Events",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "State",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Refs",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Generic components",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Custom hooks",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Reducers",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Context",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Discriminated-union component APIs",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Workplace stack",
+      "title": "Redux Toolkit",
+      "topics": [
+        {
+          "name": "Redux mental model",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Store",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Actions",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Reducers",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Immutability",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "configureStore",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "createSlice",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "typed dispatch",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "typed selectors",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "choosing Redux vs component state",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Workplace stack",
+      "title": "RTK Query",
+      "topics": [
+        {
+          "name": "createApi",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "fetchBaseQuery",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "query endpoints",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "mutation endpoints",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "generated hooks",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "loading/error/data states",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "cache behaviour",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "tags",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "invalidation",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "refetch behaviour",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "optimistic/pessimistic updates where relevant",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "interaction between RTK Query and ordinary Redux state",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Workplace stack",
+      "title": "React Router",
+      "topics": [
+        {
+          "name": "Route configuration",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Links/navigation",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "useNavigate",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "route parameters",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "nested routes",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "layouts/outlets",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "guarded/protected flows",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "safe parameter handling",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "navigation testing",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Workplace stack",
+      "title": "Vitest",
+      "topics": [
+        {
+          "name": "test structure",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "assertions",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "setup/teardown",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "mocking",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "spies",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "async tests",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Workplace stack",
+      "title": "React Testing Library",
+      "topics": [
+        {
+          "name": "render",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "semantic queries",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "querying by role",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "userEvent",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "asynchronous UI",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "testing hooks through behaviour",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Redux-connected components",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "router-aware components",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "RTK Query states",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "accessibility-oriented tests",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Java",
+      "title": "Foundations",
+      "topics": [
+        {
+          "name": "primitives and references",
+          "coverage": "started",
+          "independent": false
+        },
+        {
+          "name": "variables and assignment",
+          "coverage": "started",
+          "independent": false
+        },
+        {
+          "name": "numeric behaviour",
+          "coverage": "started",
+          "independent": false
+        },
+        {
+          "name": "operators",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "expressions",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "strings",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "control flow",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "loops",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "methods",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "parameter passing",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Integer division rounds towards zero",
+          "coverage": "covered",
+          "independent": false
+        },
+        {
+          "name": "Division result depends on operand types",
+          "coverage": "covered",
+          "independent": false
+        },
+        {
+          "name": "Integer remainder for positive operands",
+          "coverage": "covered",
+          "independent": false
+        },
+        {
+          "name": "Assigning an int copies its current value",
+          "coverage": "covered",
+          "independent": false
+        },
+        {
+          "name": "Copying and reassigning array references",
+          "coverage": "covered",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Java",
+      "title": "Object-oriented Java",
+      "topics": [
+        {
+          "name": "classes",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "constructors",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "encapsulation",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "immutability",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "inheritance",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "composition",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "polymorphism",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "interfaces",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "abstract classes",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "records",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "enums",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "sealed types where relevant",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Java",
+      "title": "Equality and object contracts",
+      "topics": [
+        {
+          "name": "reference vs value equality",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "equals",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "hashCode",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "equality contracts",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "immutable keys",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Comparable",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Comparator",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Java",
+      "title": "Generics",
+      "topics": [
+        {
+          "name": "generic classes",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "generic methods",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "bounds",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "wildcards",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "extends",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "super",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "PECS",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "type erasure",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Java",
+      "title": "Collections",
+      "topics": [
+        {
+          "name": "List",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "ArrayList",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Set",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "HashSet",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Map",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "HashMap",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "sorted collections",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "iteration",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "collection complexity",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "mutability and collection APIs",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Java",
+      "title": "Functional Java",
+      "topics": [
+        {
+          "name": "functional interfaces",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "lambdas",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "method references",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "streams",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "lazy operations",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "intermediate vs terminal operations",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "collectors",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "grouping",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "reduction",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Optional",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Java",
+      "title": "Exceptions/resources",
+      "topics": [
+        {
+          "name": "checked exceptions",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "unchecked exceptions",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "exception design",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "try/catch/finally",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "try-with-resources",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "AutoCloseable",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "IO fundamentals",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Java",
+      "title": "Concurrency",
+      "topics": [
+        {
+          "name": "threads",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "race conditions",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "visibility",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "synchronisation",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "locks",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "atomics",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "concurrent collections",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "executors",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "futures",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "CompletableFuture",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Java Memory Model fundamentals",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Java",
+      "title": "JVM/runtime",
+      "topics": [
+        {
+          "name": "stack vs heap",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "object allocation",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "class loading",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "bytecode awareness",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "garbage collection concepts",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "memory leaks in managed environments",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "profiling concepts",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "runtime/JDK tools",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Exam preparation",
+      "title": "JavaScript fundamentals",
+      "topics": [
+        {
+          "name": "Scope and closures",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "References and mutation",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Array transformations",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Promises and async",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Event handling",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Exam preparation",
+      "title": "CSS and HTML",
+      "topics": [
+        {
+          "name": "Cascade and specificity",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Box model",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Layout and responsive design",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Semantic HTML and forms",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Guice",
+      "title": "Dependency-injection foundations",
+      "topics": [
+        {
+          "name": "Dependencies and object collaboration",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Construction mixed with business logic",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Inversion of control and dependency injection",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Constructor injection without a framework",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Composition root and manual object graph",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Interfaces, implementations and substitutability",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "DI trade-offs and when a framework is unnecessary",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Guice",
+      "title": "Guice setup and the basic object graph",
+      "topics": [
+        {
+          "name": "Build-tool dependency and version selection",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Create an injector and request a root object",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Constructor injection with @Inject",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Modules and bindings",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Injectable constructors and Java default constructors",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Injector creation versus object provisioning",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Read and diagnose a missing-binding error",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Guice",
+      "title": "Official guide: binding lessons in order",
+      "topics": [
+        {
+          "name": "Linked Bindings",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Binding Annotations",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Instance Bindings",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "@Provides Methods",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Provider Bindings",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Untargeted Bindings",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Constructor Bindings",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Built-in Bindings",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Just-In-Time Bindings",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Multibindings",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Guice",
+      "title": "Binding keys and injection points",
+      "topics": [
+        {
+          "name": "What makes a binding key: type and qualifier",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Custom binding annotations",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Constructor, field and method injection trade-offs",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Required dependencies and optional injection semantics",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Generic bindings and TypeLiteral",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Binding collisions and duplicate-binding diagnostics",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Explicit versus just-in-time binding policies",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Guice",
+      "title": "Providers, creation and lifecycle",
+      "topics": [
+        {
+          "name": "Provider<T> and deferred provisioning",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "@Provides dependencies and failure handling",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "@ImplementedBy and @ProvidedBy trade-offs",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Eager versus lazy instantiation",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Application resource shutdown and lifecycle ownership",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Circular dependencies and their design implications",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Guice",
+      "title": "Scopes and object identity",
+      "topics": [
+        {
+          "name": "Unscoped bindings and instance creation",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Singleton scope and injector boundaries",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Binding scope versus implementation annotation",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Scope, mutability and thread-safety trade-offs",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Detecting unintended state sharing",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Implementing and testing a custom scope",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Scope entry, exit and out-of-scope failure cases",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Guice",
+      "title": "Composing production modules",
+      "topics": [
+        {
+          "name": "Module composition with install",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Configuration and typed constants",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Environment-specific bindings",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Private modules and exposed bindings",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Multibinder sets",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "MapBinder maps and key collisions",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "OptionalBinder defaults and overrides",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "AssistedInject and runtime parameters",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Deciding when a module or injector boundary is justified",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Guice",
+      "title": "Testing and debugging",
+      "topics": [
+        {
+          "name": "Unit testing constructor-injected classes without an injector",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Injector integration tests for binding graphs",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Test bindings and safe module overrides",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Test doubles and replacement boundaries",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Validate scopes and provision timing with tests",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Diagnose configuration versus provisioning exceptions",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Read dependency paths and conflicting-binding errors",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Test exceptional provider and missing-dependency paths",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Verify generated or AI-suggested wiring independently",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Guice",
+      "title": "Advanced behaviour and extensions",
+      "topics": [
+        {
+          "name": "Injector stages and validation trade-offs",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "AOP interceptors, matching and supported interception limits",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Provision and injection listeners where appropriate",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Guice SPI: inspecting elements and binding metadata",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Binding graph inspection and diagnostics",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Custom injection and type listeners where justified",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Child injectors and parent/child binding boundaries",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Servlet, persistence and other extensions when relevant",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Performance, startup cost and avoiding premature optimisation",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Jakarta migration and version-specific compatibility",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    },
+    {
+      "track": "Guice",
+      "title": "Internals and expert-level transfer",
+      "topics": [
+        {
+          "name": "Injector bootstrap and binding resolution at a conceptual level",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Injection-point discovery and annotation processing",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Reflection, generated code and class-loading constraints",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Distinguish documented APIs from implementation details",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Analyse a realistic production dependency graph",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Diagnose a novel scope or graph failure without hints",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Design and justify a maintainable module architecture",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Compare manual DI, Guice and alternatives by trade-off",
+          "coverage": "not_started",
+          "independent": false
+        },
+        {
+          "name": "Independently reproduce an unfamiliar Guice feature from primary docs",
+          "coverage": "not_started",
+          "independent": false
+        }
+      ]
+    }
+  ],
+  "habits": [
+    {
+      "name": "Start with five minutes",
+      "status": "Started 4 Nov; duration not measured"
+    },
+    {
+      "name": "Three flexible sessions",
+      "status": "Planned"
+    },
+    {
+      "name": "Practise without an AI solution first",
+      "status": "Attempted 4 Nov; hint used"
+    },
+    {
+      "name": "Review in Anne",
+      "status": "Not recorded"
+    },
+    {
+      "name": "Keep a short session record",
+      "status": "Recorded 4 Nov"
+    },
+    {
+      "name": "Weekly mixed review",
+      "status": "Not recorded"
+    }
+  ],
+  "sessions": [
+    {
+      "date": "2026-12-05",
+      "summary": "Planned three flexible study hours per week and set the December goal."
+    },
+    {
+      "date": "2026-11-12",
+      "summary": "Practised Java array references with support."
+    }
+  ]
+}

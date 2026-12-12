@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import AppUnlock from './apps/hub/AppUnlock';
 import HubDashboard from './apps/hub/HubDashboard';
 import BirthdayApp from './apps/birthday/BirthdayApp';
 import KnowledgeApp from './apps/knowledge/KnowledgeApp';
@@ -14,6 +15,7 @@ import StatsView from './apps/knowledge/StatsView';
 const App = () => {
   return (
     <Router>
+      <AppUnlock>
       <Routes>
         <Route path="/" element={<HubDashboard />} />
 
@@ -31,6 +33,7 @@ const App = () => {
         <Route path="/knowledge/stats" element={<StatsView />} />
         <Route path="/birthday/*" element={<BirthdayApp />} />
       </Routes>
+      </AppUnlock>
     </Router>
   );
 };

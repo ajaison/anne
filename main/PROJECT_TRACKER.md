@@ -1015,3 +1015,10 @@ new change is not yet committed or deployed.
 - Manual test on desktop and phone: pick a topic, answer and finish, check feedback
   and timer, finish, then verify no schedule/history change. Test empty topics.
   Ask for feedback before the next Anne app update.
+
+### Shared unlock and mobile launcher — 12 December 2026
+
+One frontend password prompt covers the router and remembers unlock in session
+storage. The hub shows both current apps together and links directly to timed
+review and preview. Birthday uses the shared unlock. User confirmed the previous
+timed features deployed. Learning Progress integration follows this commit.

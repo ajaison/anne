@@ -1063,3 +1063,28 @@ one card if offered, finish, then verify grouped counts and session count. Check
 that a failed connection leaves the same question available to retry, and that
 the normal 15-minute review schedule/history is unchanged. Report feedback
 before the next Anne app change.
+
+### Current-week study calendar — 14 December 2026
+
+Status: implemented in source; build, mobile/desktop acceptance, and deployment
+pending. The learner set a four-hour weekly goal and chose to schedule days and
+times flexibly each week.
+
+- Learning Progress has a current-month calendar with the active week highlighted.
+  Detailed planning is limited to the current week; future weeks remain open to
+  be replanned after actual progress is known.
+- Learners can add, edit and remove sessions with a date, time, track and topic.
+  The React suggestion uses the exported next task; Java, flexible review and
+  workplace-stack suggestions are editable. Actual study minutes are logged
+  separately and shown against the 240-minute weekly target.
+- Plans and time logs use browser local storage. They are device/browser-specific,
+  are not uploaded to Supabase, and do not establish topic mastery or retention.
+- The learning workspace's December cadence and exported progress snapshot now
+  use the four-hour target. iPhone installation follow-up and notifications are
+  not included in this change. No build or automated test was run for this slice.
+
+Manual test after deploy: schedule a topic at a chosen day and time, reload and
+confirm it remains; edit and remove a session; log actual minutes and confirm the
+weekly total changes; check that a future week begins unplanned and that the
+calendar remains usable on a phone-width screen. Report feedback before the next
+Anne app update.

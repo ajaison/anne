@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import data from './summary.json';
+import StudyPlanner from './StudyPlanner';
 import './journal.css';
 
 const topics = data.groups.flatMap(group => group.topics);
@@ -43,7 +44,7 @@ function Roadmap() {
 export default function LearningProgress() {
   return <div className="learning-journal"><header className="topbar"><div className="topbar-inner">
     <a className="brand" href="#overview"><span className="brand-mark">L.</span>Learning journal</a>
-    <nav aria-label="Journal sections"><a href="#overview">Overview</a><a href="#roadmap">Roadmap</a><a href="#habits">Habits</a></nav>
+    <nav aria-label="Journal sections"><a href="#overview">Overview</a><a href="#study-plan">Study plan</a><a href="#roadmap">Roadmap</a><a href="#habits">Habits</a></nav>
     <Link className="all-apps" to="/">← All apps</Link></div></header>
     <main className="page"><div className="intro" id="overview"><h1>Learning progress</h1><div className="updated">Updated {data.updated}<button onClick={()=>window.location.reload()}>Refresh</button></div></div>
     <div className="hero-grid"><section className="goal-card panel"><h2>The goal</h2><p className="goal-text">{data.goal}</p><div className="tags">{tracks.map(t=><span key={t}>{t}</span>)}</div></section>
@@ -53,6 +54,7 @@ export default function LearningProgress() {
     {([['Topic coverage',counts[0]],['Independent application',applied]] as const).map(([name,n])=><article className="metric panel" key={name}><div className="metric-label">{name}</div><div className="metric-value">{percent(n)}</div><p>{n} of {topics.length} topics</p><div className="bar"><span style={{width:share(n)+'%'}}/></div></article>)}
     {[['Retention',data.retention],['Exam readiness',data.certification]] .map(([label,metric])=>typeof metric === 'object' && <article className="metric panel" key={String(label)}><div className="metric-label">{String(label)}</div><div className="metric-word">{metric.status}</div><p>{metric.detail}</p></article>)}</div>
     <p className="measurement-note">Each checklist topic has equal weight. Independent application, delayed recall and exam readiness each require their own evidence.</p><ProgressChart/></section>
+    <StudyPlanner/>
     <div className="content-grid"><Roadmap/><aside className="sidebar"><section id="habits" className="habits panel"><h2>Habits to keep</h2>{data.habits.map(h=><div className="habit" key={h.name}><div className="habit-content"><strong>{h.name}</strong><p>{h.detail}</p><small>{h.status}</small></div></div>)}</section>
     <section className="habits panel"><h2>Recent sessions</h2>{data.sessions.map(s=><div className="habit" key={s.date}><div className="habit-content"><strong>{s.date}</strong><p>{s.summary}</p></div></div>)}</section></aside></div></main></div>;
 }

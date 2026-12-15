@@ -1036,3 +1036,55 @@ Learning Progress uses the local journal layout and an accessible coverage chart
 Roadmap filters, topic notes, official guide links, habit details, independent
 application, retention, exam evidence and session summaries use the exported
 snapshot. Production build and 390px browser navigation and search passed.
+
+### Persist pre-learning evidence — 13 December 2026
+
+Status: source implementation prepared; desktop/mobile acceptance and deploy
+pending. The learner ran `questions/anne-preview-attempts.sql` in Supabase.
+
+- Preview answers and explicit skips are inserted into `preview_attempts`,
+  keyed to the card, deck, optional concept and preview session. Retry reuses
+  the same attempt ID/payload and confirms an already inserted row, preventing
+  duplicate evidence after a lost response.
+- Finishing a preview reads saved rows for the selected deck and groups correct
+  answers, answered count, skips and distinct sessions by mapped concept (plus
+  unmapped cards). This is exploratory evidence, not a mastery or retention
+  claim. It does not write review history or alter card scheduling.
+- The app requires the confirmed insert/select policies from the supplied SQL.
+  The learner accepts public read/insert access temporarily; authentication and
+  policy hardening remain explicitly deferred.
+- Verification in an isolated source copy: TypeScript and Vite production build,
+  three focused preview tests and targeted lint pass. Build uses
+  `vite build --configLoader runner` in this isolated copy because `node_modules`
+  is linked read-only. Browser/mobile acceptance and deployment are pending.
+
+Manual test after deploy: answer correctly and incorrectly in two concepts, skip
+one card if offered, finish, then verify grouped counts and session count. Check
+that a failed connection leaves the same question available to retry, and that
+the normal 15-minute review schedule/history is unchanged. Report feedback
+before the next Anne app change.
+
+### Current-week study calendar — 14 December 2026
+
+Status: implemented in source; build, mobile/desktop acceptance, and deployment
+pending. The learner set a four-hour weekly goal and chose to schedule days and
+times flexibly each week.
+
+- Learning Progress has a current-month calendar with the active week highlighted.
+  Detailed planning is limited to the current week; future weeks remain open to
+  be replanned after actual progress is known.
+- Learners can add, edit and remove sessions with a date, time, track and topic.
+  The React suggestion uses the exported next task; Java, flexible review and
+  workplace-stack suggestions are editable. Actual study minutes are logged
+  separately and shown against the 240-minute weekly target.
+- Plans and time logs use browser local storage. They are device/browser-specific,
+  are not uploaded to Supabase, and do not establish topic mastery or retention.
+- The learning workspace's December cadence and exported progress snapshot now
+  use the four-hour target. iPhone installation follow-up and notifications are
+  not included in this change. No build or automated test was run for this slice.
+
+Manual test after deploy: schedule a topic at a chosen day and time, reload and
+confirm it remains; edit and remove a session; log actual minutes and confirm the
+weekly total changes; check that a future week begins unplanned and that the
+calendar remains usable on a phone-width screen. Report feedback before the next
+Anne app update.

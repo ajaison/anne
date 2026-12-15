@@ -1,17 +1,18 @@
 {
-  "updated": "2026-12-12",
-  "goal": "By 31 December: build and explain a small local request screen, practise Java constructor injection, and complete one independent frontend review. Plan for three flexible hours a week.",
+  "updated": "2026-12-14",
+  "goal": "By 31 December: build and explain a small local request screen, practise Java constructor injection, and complete one independent frontend review. Plan four focused hours each week.",
+  "weeklyStudyGoalMinutes": 240,
   "next": {
     "track": "React / TypeScript",
-    "skill": "Required component props",
-    "action": "Temporarily remove a required prop, inspect the editor message, then restore it.",
+    "skill": "React list rendering and stable keys",
+    "action": "Add one fictional equipment item to the array and check that it appears with its location.",
     "file": "frontend/src/App.tsx",
     "command": "npm run dev",
-    "refresher": "An interface describes the props a component requires."
+    "refresher": "Each array item can supply the props for one reusable EquipmentCard."
   },
   "retention": {
     "status": "Not yet measured",
-    "detail": "All 16 learning cards were verified in Anne. Delayed retention has yet to be measured."
+    "detail": "Preview answers are designed to save separately from reviews; the pushed implementation is awaiting deployment and first-use verification. Delayed retention still needs spaced reviews."
   },
   "certification": {
     "status": "Not yet assessed",
@@ -35,7 +36,8 @@
         {
           "name": "Props",
           "coverage": "started",
-          "independent": false
+          "independent": false,
+          "note": "Required props and array-driven rendering discussed. Learner predicted missing location diagnostic and authored an equipment data array; assistant corrected JSX/map syntax and supplied key implementation. Independent rendering not established."
         },
         {
           "name": "Separate component instances receive their own props",
@@ -60,8 +62,9 @@
         },
         {
           "name": "Keys and reconciliation",
-          "coverage": "not_started",
-          "independent": false
+          "coverage": "started",
+          "independent": false,
+          "note": "Stable keys explained and suitable unique equipmentName identified. Assistant supplied implementation after learner reported difficulty translating pattern."
         }
       ]
     },
@@ -1947,9 +1950,9 @@
       "detail": "Open the prepared task and begin before planning."
     },
     {
-      "name": "Three flexible sessions",
-      "status": "Planned",
-      "detail": "Aim for two frontend hours and one Java hour a week. A fourth hour is optional."
+      "name": "Four focused study hours",
+      "status": "Goal set 14 Dec; calendar planner in progress",
+      "detail": "Plan two frontend sessions, one Java session and one flexible review or workplace-stack session each week."
     },
     {
       "name": "Practise without an AI solution first",
@@ -1958,7 +1961,7 @@
     },
     {
       "name": "Review in Anne",
-      "status": "Not recorded",
+      "status": "10-minute preview completed 12 Dec (self-reported)",
       "detail": "Practise due questions after getting started."
     },
     {
@@ -1973,6 +1976,14 @@
     }
   ],
   "sessions": [
+    {
+      "date": "2026-12-12",
+      "summary": "Completed a 10-minute Anne preview (learner-reported). Preview answers are exploratory and are not recorded in review history, so score and item-level results are unavailable."
+    },
+    {
+      "date": "2026-12-12",
+      "summary": "React/TypeScript: predicted required-prop diagnostic, created an equipment list, mapped items to cards with guidance, and discussed stable keys. Assistant helped correct the implementation."
+    },
     {
       "date": "2026-12-05",
       "summary": "Planned three flexible study hours per week and set the December goal."

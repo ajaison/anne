@@ -1,4 +1,6 @@
 .java-practice summary { cursor: pointer; font-weight: 600; }
+.java-practice .pathway-nav { flex-wrap: wrap; gap: 10px; }
+.java-practice .pathway-actions .back-button { text-decoration: none; }
 .java-practice .pathway-topic > .pathway-open { margin-top: auto; }
 .java-practice .java-exercise { width: 100%; max-width: 800px; margin: 0 auto; overflow-wrap: anywhere; }
 .java-practice .mc-choice-text, .java-practice .mc-question { min-width: 0; }

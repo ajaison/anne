@@ -166,6 +166,13 @@ footer span:last-child{display:none}
 .learning-journal .habit-content p,.learning-journal .metric p,.learning-journal .side-copy {color:#56695c}
 
 .learning-journal .study-planner{padding:28px;margin:38px 0}
+.learning-journal .hub-activity{padding:clamp(16px,3vw,28px)}
+.learning-journal .hub-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px}
+.learning-journal .hub-totals a{display:grid;align-content:start;gap:7px;background:#eff6eb;border-radius:12px;padding:16px;text-decoration:none;font-size:13px}
+.learning-journal .hub-totals strong{font:26px Georgia,serif;color:#244335}
+.learning-journal .hub-topic-links{display:flex;gap:8px;flex-wrap:wrap}
+.learning-journal .hub-topic-links a{padding:10px 12px;border:1px solid #dce6dc;border-radius:9px;text-decoration:none;font-size:12px}
+.learning-journal .hub-activity a:hover{text-decoration:underline}
 .learning-journal .planner-weeks{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin-bottom:10px}
 .learning-journal .planner-agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:8px;margin-top:16px}
 .learning-journal .planner-agenda button{background:white;color:#415a48;border:1px solid #dce6dc;text-align:left;padding:14px;border-radius:10px;cursor:pointer;font:12px/1.5 system-ui}

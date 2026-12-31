@@ -1,5 +1,34 @@
 # Project Anne - Development Tracker & AI Context
 
+## Unified Java pathway and automatic activity
+
+Both /knowledge/java (including saved lesson links) and the Java project
+pathway render JavaPractice. The hub uses the Java project card, with a
+lesson fallback if no Java project is visible. A direct link matches a unique
+Java project or leaves project selection to the learner. The generic pathway
+continues serving React. Scheduled study, timed review, concept history,
+custom decks and deck management remain available.
+
+Learning Progress reads saved review totals and non-skipped preview totals
+across the visible vault on open and focus. It also reads this browser's
+anne:java-practice:v1 answers. Matching Java questions use topic, exact prompt
+and displayed correct option so repeat attempts count once. The pathway uses
+the selected project's concept history. The journal checks reviewed cards in
+all visible Java projects. Edited cards, old unlinked reviews and multiple
+Java projects can produce differences between the two views.
+
+Explicitly mapped Java practice can raise untouched roadmap entries to In
+progress. Manual records, independent application, retention, notes, time
+logs and exam readiness remain separate. Lesson answers are browser-local
+and do not write to the scheduled queue. Only imported project cards take
+part in Study today. No migration or live database access by the agent.
+
+Production build, targeted lint and 32 focused tests passed. Live browser
+and mobile acceptance pending. Verify Methods and scope from the Java card,
+save an answer via Next Question and check Learning Progress. Return via
+the topic link and check resume. Verify a project review updates the total
+and an identical lesson question is counted only once.
+
 ## Methods and January study plan
 
 The current library has 438 questions across 63 lessons. [Methods and scope](cards/pathways/coverage/java_methods.md)

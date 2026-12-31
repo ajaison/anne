@@ -67,6 +67,9 @@ const KnowledgeApp = () => {
         p.name.toLowerCase().includes(searchQuery.toLowerCase())
     );
 
+    const showJava = !projects.some(project => pathwayForProject(project.name)?.id === 'java-core') &&
+        'java 27 pathway'.includes(searchQuery.trim().toLowerCase());
+
     return (
         <div className="knowledge-container">
             <header className="knowledge-header">
@@ -78,7 +81,7 @@ const KnowledgeApp = () => {
                         <button className="back-button" onClick={() => navigate('/knowledge/stats')}>
                             Stats Hub
                         </button>
-                        <button className="back-button" onClick={() => navigate('/knowledge/java')}>Java practice</button>
+                        <button className="back-button" onClick={() => navigate('/progress')}>Learning progress</button>
                         <button className="back-button" onClick={() => navigate('/knowledge/review?duration=15')}>
                             15-minute review
                         </button>
@@ -134,8 +137,13 @@ const KnowledgeApp = () => {
                         <Loader size={40} className="animate-spin" />
                         <p>Loading your vault...</p>
                     </div>
-                ) : filteredProjects.length > 0 ? (
+                ) : filteredProjects.length > 0 || showJava ? (
                     <div className="project-grid">
+                        {showJava && <button className="project-card" onClick={() => navigate('/knowledge/java')}>
+                            <Folder className="project-icon" size={24} />
+                            <span className="project-info"><strong>Java 27 pathway</strong></span>
+                            <span className="deck-tag">Explore lessons</span>
+                        </button>}
                         {filteredProjects.map(project => (
                             <div 
                                 key={project.id} 

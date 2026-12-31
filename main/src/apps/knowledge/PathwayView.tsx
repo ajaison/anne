@@ -69,7 +69,6 @@ const PathwayView = () => {
     <header className="knowledge-header">
       <div className="header-top pathway-nav">
         <Link className="back-button" to="/knowledge"><ArrowLeft size={18} /> All projects</Link>
-        {pathwayId === 'java-core' && <Link className="back-button" to="/knowledge/java">Java practice</Link>}
         <Link className="back-button" to={`/knowledge/project/${projectId}`}>Manage decks</Link>
       </div>
       <div className="header-bottom"><div>

@@ -30,6 +30,7 @@ const App = () => {
         <Route path="/knowledge/review" element={<StudySession />} />
         <Route path="/knowledge/prelearn" element={<PrelearningSession />} />
         <Route path="/knowledge/project/:projectId" element={<ProjectView />} />
+        <Route path="/knowledge/project/:projectId/pathway/java-core" element={<Suspense fallback={<p>Loading Java pathway…</p>}><JavaPractice /></Suspense>} />
         <Route path="/knowledge/project/:projectId/pathway/:pathwayId" element={<PathwayView />} />
         <Route path="/knowledge/project/:projectId/pathway/:pathwayId/study" element={<StudySession />} />
         <Route path="/knowledge/deck/:deckId" element={<DeckView />} />

@@ -24,7 +24,7 @@ export const matchesReviewHistory = (attempt: ReviewAttempt,
 interface ReviewDependencies {
   online: () => boolean;
   newId: () => string;
-  saveStats: (attempt: ReviewAttempt) => Promise<void>;
+  saveStats: (attempt: ReviewAttempt) => Promise<void | 'withHistory'>;
   saveHistory: (attempt: ReviewAttempt) => Promise<void>;
   saveCache: (attempt: ReviewAttempt) => Promise<void>;
   keepPending: (attempt: ReviewAttempt | null) => void;
@@ -68,7 +68,7 @@ export const createReviewSaver = (dependencies: ReviewDependencies, initial?: Re
           throw new Error('Connect to the internet, then retry. Offline review syncing is not available yet.');
         }
         if (!statsSaved) {
-          await dependencies.saveStats(pending);
+          historySaved = await dependencies.saveStats(pending) === 'withHistory';
           statsSaved = true;
         }
         if (!historySaved) {

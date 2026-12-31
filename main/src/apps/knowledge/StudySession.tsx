@@ -56,6 +56,7 @@ const StudySession = () => {
   const [xpFlash, setXpFlash] = useState<number | null>(null);
   const [cardResults, setCardResults] = useState<SessionCardResult[]>([]);
   const [skippedIds, setSkippedIds] = useState<string[]>([]);
+  const [revealedChoice, setRevealedChoice] = useState<string>();
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -97,6 +98,7 @@ const StudySession = () => {
       setLoadError(null);
       setSaveError(null);
       setPendingReview(undefined);
+      setRevealedChoice(undefined);
       setCurrentIndex(0);
       setShowAnswer(false);
       setFinished(false);
@@ -172,7 +174,7 @@ const StudySession = () => {
         const now = new Date();
         const due = cardData.filter(c => new Date(c.next_review) <= now && c.repetitions > 0)
           .sort((a, b) => Date.parse(a.next_review) - Date.parse(b.next_review));
-        const unseen = orderNewCards(cardData.filter(c => c.repetitions === 0));
+        const unseen = orderNewCards(cardData.filter(c => c.repetitions === 0 && new Date(c.next_review) <= now));
         let sessionCards = [...due, ...unseen];
         if (!sessionCards.length && cardData.length) {
           sessionCards = [...cardData].sort((a, b) => a.interval - b.interval || a.ease_factor - b.ease_factor);
@@ -204,6 +206,7 @@ const StudySession = () => {
   const progress = cards.length > 0 ? ((cardResults.length + skippedIds.length) / cards.length) * 100 : 0;
 
   const advanceCard = () => {
+    setRevealedChoice(undefined);
     setShowAnswer(false);
     if (currentIndex < cards.length - 1) {
       if (daily) {
@@ -225,6 +228,7 @@ const StudySession = () => {
 
   const prevCard = () => {
     if (currentIndex > 0 && !saverRef.current?.getPending()) {
+      setRevealedChoice(undefined);
       setShowAnswer(false);
       if (daily) saverRef.current = saversRef.current.get(cards[currentIndex - 1].deck_id)!;
       setCurrentIndex(currentIndex - 1);
@@ -253,9 +257,10 @@ const StudySession = () => {
       setStreak(nextStreak);
       setBestStreak(previous => Math.max(previous, nextStreak));
       setPendingReview(undefined);
-      advanceCard();
+      if (saved.result.mode !== 'multiple_choice') advanceCard();
     } catch (error) {
       if (saverRef.current !== saver) return;
+      setRevealedChoice(undefined);
       setPendingReview(saver.getPending());
       setSaveError(error instanceof Error ? error.message : 'Review could not be saved. Retry to finish.');
     } finally {
@@ -433,7 +438,7 @@ const StudySession = () => {
                 <FlashcardContent content={activeCard.question} />
                 <button className="primary-btn" onClick={advanceCard}>Next Question →</button>
               </div>
-            ) : recordedResult || pendingReview ? (
+            ) : (recordedResult && revealedChoice !== activeCard.id) || pendingReview ? (
               <div className="flashcard flashcard--interactive">
                 <div className="saved-review">
                   <p className="study-mode-badge">
@@ -461,9 +466,14 @@ const StudySession = () => {
                 <MultipleChoiceCard
                   card={activeCard}
                   onSkip={skipUnpreparedCard}
-                  onResult={handleInteractiveResult}
-                  disabled={saving}
+                  onAnswer={correct => {
+                    setRevealedChoice(activeCard.id);
+                    void handleInteractiveResult(correct);
+                  }}
+                  onResult={advanceCard}
+                  disabled={saving || (!!revealedChoice && !recordedResult)}
                 />
+                {recordedResult && <p role="status">Saved · Next review {new Date(recordedResult.card.next_review).toLocaleString()}</p>}
               </div>
             )}
 

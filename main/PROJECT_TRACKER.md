@@ -19,15 +19,33 @@ Java projects can produce differences between the two views.
 
 Explicitly mapped Java practice can raise untouched roadmap entries to In
 progress. Manual records, independent application, retention, notes, time
-logs and exam readiness remain separate. Lesson answers are browser-local
-and do not write to the scheduled queue. Only imported project cards take
-part in Study today. No migration or live database access by the agent.
+logs and exam readiness remain separate. Earlier browser-only answers
+remain coverage on that device. No dates or reviews are inferred for them.
 
-Production build, targeted lint and 32 focused tests passed. Live browser
-and mobile acceptance pending. Verify Methods and scope from the Java card,
-save an answer via Next Question and check Learning Progress. Return via
-the topic link and check resume. Verify a project review updates the total
-and an identical lesson question is counted only once.
+### Shared Java review storage
+
+Run [20261005_java_reviews.sql](supabase/migrations/20261005_java_reviews.sql)
+once in Supabase after concept tracking. Deploy the matching app on both
+devices. Selecting an answer in Java lessons or multiple-choice study saves
+immediately. Next Question only advances. Ungraded previews remain separate.
+Lesson saves need a visible Java project and the new function. Existing
+deck study can use the previous save path until installation.
+
+The security-invoker save_choice_review function reuses seed IDs, creates
+missing lesson content on demand and writes concept evidence and schedule
+in one transaction. It also handles concept-linked multiple-choice study
+outside Java. The shared scheduler recomputes against newer card snapshots.
+Retries use the same review ID and older submissions cannot rewind later ones.
+Pending lessons use sessionStorage per project. Retry in the same tab after
+reconnecting. There is no background offline upload. Java refreshes on
+open, focus, visibility return and reconnect. The personal vault is shared.
+
+Local validation covered 438 questions in disposable PostgreSQL, seed
+compatibility, retries, stale schedules, 51 focused tests, build and lint.
+Live migration and device acceptance pending. Answer a new Methods question
+on desktop and wait for Saved. Reopen the project on mobile and verify Resume,
+last practice and Learning Progress. Check that a miss returns tomorrow in
+Study today and Next Question adds no second review.
 
 ## Methods and January study plan
 

@@ -9,10 +9,11 @@ interface MultipleChoiceCardProps {
   card: Card;
   onSkip: () => void;
   onResult: (correct: boolean) => void;
+  onAnswer?: (correct: boolean) => void;
   disabled?: boolean;
 }
 
-const MultipleChoiceCard: React.FC<MultipleChoiceCardProps> = ({ card, onResult, onSkip, disabled = false }) => {
+const MultipleChoiceCard: React.FC<MultipleChoiceCardProps> = ({ card, onResult, onAnswer, onSkip, disabled = false }) => {
   const [selected, setSelected] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [showUnreadyAnswer, setShowUnreadyAnswer] = useState(false);
@@ -25,6 +26,7 @@ const MultipleChoiceCard: React.FC<MultipleChoiceCardProps> = ({ card, onResult,
     if (revealed || disabled) return;
     setSelected(choice);
     setRevealed(true);
+    onAnswer?.(choice === correctAnswer);
   };
 
   const handleNext = () => {
@@ -35,6 +37,7 @@ const MultipleChoiceCard: React.FC<MultipleChoiceCardProps> = ({ card, onResult,
   // Keyboard Enter shortcut to advance after revealing
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLButtonElement && !e.target.disabled) return;
       if (revealed && selected && !disabled && !e.repeat && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         onResult(selected === correctAnswer);

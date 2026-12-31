@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import MultipleChoiceCard from './components/MultipleChoiceCard';
@@ -6,7 +6,11 @@ import { fetchProjects } from './services/supabase';
 import { loadPathwayData, setupPathwayTopics } from './services/pathways';
 import { resolvePathwayTopics, summarizeTopic } from './services/pathwayProgress';
 import { dailyStudyQueue } from './services/dailyStudy';
-import { answerKey, readAnswers, attemptedQuestions, questionKey } from './services/javaActivity';
+import { newReviewId } from './services/reviewSaver';
+import { saveChoice, lessonIntent, type LessonIntent, type SavedChoice } from './services/choiceReview';
+import { sendChoice } from './services/choicePersistence';
+import { db } from './services/db';
+import { readAnswers, attemptedQuestions, questionKey } from './services/javaActivity';
 import { getPathway, pathwayForProject, topicUrl } from './curricula/pathways';
 import { topics, type Question } from './javaLibrary';
 import './KnowledgeApp.css';
@@ -30,7 +34,20 @@ function JavaProject() {
   const [reload, setReload] = useState(0);
   const [waiting, setWaiting] = useState(true);
   const [busy, setBusy] = useState(false);
+  const revision = useRef(0);
   useEffect(() => {
+    const refresh = () => { if (!document.hidden) setReload(v => v + 1); };
+    window.addEventListener('focus', refresh);
+    window.addEventListener('online', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.removeEventListener('focus', refresh);
+      window.removeEventListener('online', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, []);
+  useEffect(() => {
+    const version = revision.current;
     let stopped = false;
     async function connect() {
       let id = projectId;
@@ -47,10 +64,14 @@ function JavaProject() {
       }
       if (!id) return;
       const loaded = await loadPathwayData(id);
-      if (!stopped) setData(loaded);
+      if (pathwayForProject(loaded.project.name)?.id !== pathway.id) throw new Error();
+      if (!stopped && revision.current === version) {
+        setData(loaded);
+        setNotice('');
+      }
     }
     connect().catch(() => {
-      if (!stopped) setNotice('Could not load scheduled reviews. Lessons are still available.');
+      if (!stopped) setNotice('Could not refresh the Java project. Reconnect and retry.');
     }).finally(() => { if (!stopped) setWaiting(false); });
     return () => { stopped = true; };
   }, [projectId, reload]);
@@ -63,21 +84,45 @@ function JavaProject() {
     } catch { setNotice('Could not set up the remaining decks. Please retry.'); }
     finally { setBusy(false); }
   }
-  return <PracticePage key={params.toString()} data={data} waiting={waiting} notice={notice}
+  function merge(saved: SavedChoice) {
+    revision.current++;
+    const put = <T extends {id: string}>(rows: T[], row: T) =>
+      [...rows.filter(item => item.id !== row.id), row];
+    setData(prev => prev && prev.project.id === saved.deck.project_id ? {
+      ...prev, decks: put(prev.decks,saved.deck), concepts: put(prev.concepts,saved.concept),
+      cards: put(prev.cards,saved.card), reviews: put(prev.reviews,saved.review),
+    } : prev);
+    void db.cards.put(saved.card).catch(() => { /* Online history is authoritative. */ });
+  }
+  return <PracticePage key={(data?.project.id ?? '') + params.toString()} merge={merge} data={data} waiting={waiting} notice={notice}
     retry={() => { setNotice(''); setWaiting(true); setReload(v => v+1); }} setup={setup} busy={busy} />;
 }
 
-function PracticePage({ data, waiting, notice, retry, setup, busy }: {
+function PracticePage({ data, waiting, notice, retry, setup, busy, merge }: {
+  merge: (saved: SavedChoice) => void;
   data: ProjectData | null; waiting: boolean; notice: string; retry: () => void; setup: () => void; busy: boolean;
 }) {
   const [params] = useSearchParams();
   const { projectId } = useParams();
   const id = projectId ?? data?.project.id;
   const home = id ? projectPath(id) : '/knowledge/java';
-  const [answers, setAnswers] = useState(() => {
+  const [answers] = useState(() => {
     try { return readAnswers(); } catch { return null; }
   });
-  const [storageError, setStorageError] = useState(!answers);
+  const pendingKey = 'anne:java-review:' + id;
+  const [pending, setPending] = useState<LessonIntent | null>(() => {
+    try {
+      const draft = JSON.parse(sessionStorage.getItem(pendingKey) ?? 'null');
+      return id && draft?.project === id && draft.question?.key && draft.lesson?.key && draft.topic?.id
+        && draft.id && typeof draft.correct === 'boolean' ? draft : null;
+    } catch { return null; }
+  });
+  const [restoring, setRestoring] = useState(!!pending);
+  const [restored, setRestored] = useState<boolean>();
+  const lock = useRef(false);
+  const [saving, setSaving] = useState(false);
+  const [failure, setFailure] = useState('');
+  const [savedDate, setSavedDate] = useState('');
   const queue = data && dailyStudyQueue(pathway, data.project.id, data.decks, data.concepts, data.cards, data.reviews);
   const matched = resolvePathwayTopics(pathway, data?.decks ?? [], id ?? '');
   const included = new Set(matched.flatMap(t => t.decks.map(d => d.id)));
@@ -101,13 +146,35 @@ function PracticePage({ data, waiting, notice, retry, setup, busy }: {
   const current = cards[start + position];
   const back = lesson ? topicPath : topic ? home : '/knowledge';
   useEffect(() => { window.scrollTo(0, 0); }, [position, params]);
-  function record(correct: boolean) {
+  async function submit(draft: LessonIntent, restoring = false) {
+    if (lock.current || !data || draft.project !== data.project.id) return;
+    lock.current = true;
+    setSaving(true);
+    setPending(draft);
+    setFailure('');
     try {
-      const updated = { ...readAnswers(), [key(current)]: correct };
-      localStorage.setItem(answerKey, JSON.stringify(updated));
-      setAnswers(updated);
+      sessionStorage.setItem(pendingKey, JSON.stringify(draft));
+      const known = data.cards.find(card => card.question === draft.question.question &&
+        matched.find(t => t.id === draft.topic.id)?.decks.some(d => d.id === card.deck_id));
+      const saved = await saveChoice(sendChoice, draft, known);
+      merge(saved);
+      sessionStorage.removeItem(pendingKey);
+      setPending(null);
+      setRestoring(false);
+      if (current && key(current) === questionKey(draft.topic.id,draft.lesson.key,draft.question.key)) {
+        if (restoring) setRestored(draft.correct);
+        setSavedDate(new Date(saved.card.next_review).toLocaleString());
+      }
+    } catch (error) {
+      setFailure(error instanceof Error ? error.message : 'Reconnect and try again.');
+    } finally {
+      lock.current = false;
+      setSaving(false);
     }
-    catch { setStorageError(true); }
+  }
+  function record(correct: boolean) {
+    setRestored(undefined);
+    setSavedDate('');
     setSession(previous => [...previous, correct]);
     setPosition(previous => previous + 1);
   }
@@ -126,10 +193,19 @@ function PracticePage({ data, waiting, notice, retry, setup, busy }: {
         'Choose a lesson, predict the answer and check the explanation. Start with the first lesson in each topic.'}</p>
     </header>
     <main className="knowledge-content pathway-content">
-      {storageError && <p role="alert">This browser could not save lesson progress.</p>}
-      {lesson && <p className="pathway-note">Next Question saves your lesson answer on this device. Use Study today for scheduled reviews.</p>}
-      {!lesson && waiting && <p role="status">Checking your review schedule…</p>}
-      {!lesson && notice && <p role="status">{notice} <button className="back-button" onClick={retry}>Retry</button></p>}
+      {!answers && <p role="alert">Earlier browser-only attempts are unavailable.</p>}
+      {waiting && <p role="status">Checking your review schedule…</p>}
+      {notice && <p role="status">{notice} <button className="back-button" onClick={retry}>Retry</button></p>}
+      {saving && <p role="status">Saving answer and scheduling review…</p>}
+      {pending && !saving && <div className="study-save-notice" role="alert">
+        <p>Unconfirmed answer in {pending.lesson.title}. {failure}</p>
+        <button className="back-button" disabled={!data} onClick={() => submit(pending, restoring)}>Retry saving answer</button>
+        <button className="back-button" onClick={() => {
+          if (!window.confirm('Discard this pending answer? This cannot undo a review already saved online.')) return;
+          sessionStorage.removeItem(pendingKey);
+          window.location.reload();
+        }}>Discard pending answer</button>
+      </div>}
       {!topic ? <>
         <section className="pathway-overview" aria-label="Pathway overview">
           <div><strong>{topics.length} topics</strong><span>{topics.reduce((n,t) => n + t.lessons.length, 0)} lessons</span></div>
@@ -144,7 +220,7 @@ function PracticePage({ data, waiting, notice, retry, setup, busy }: {
             <Link className="study-btn" to={home + '/study?duration=15'}>15-minute review</Link>
             {dueDeck && <Link className="back-button" to={topicUrl(dueDeck.id, pathway.id)}>Open next due topic</Link>}
           </div>
-          <p>Reviews use your project cards. Lessons include the full curriculum and save answers on this device. Matching reviews count towards lesson progress once.</p>
+          <p>Lessons and Study today share a review schedule. Each question counts once toward coverage, including earlier attempts on this device.</p>
         </section>}
         <details className="pathway-topic"><summary>How to plan a Java hour</summary>
           <p>Spend 15 minutes on due reviews, 20 on a new lesson, 20 writing a small program from memory and 5 recording what surprised you. Revisit a missed rule next week with different inputs.</p>
@@ -180,11 +256,21 @@ function PracticePage({ data, waiting, notice, retry, setup, busy }: {
         <article className="pathway-topic"><h3>Try it from memory</h3><p>{topic.task}</p></article>
       </> : current ? <section className="pathway-topic java-exercise">
         <p>Question {start + position + 1} of {cards.length}</p>
-        <MultipleChoiceCard key={key(current)} card={{
+        <p className="pathway-note" role="status">{savedDate ? 'Saved · Next review ' + savedDate :
+          data && !pending ? 'Choosing an answer saves it to your Java project.' : ''}</p>
+        {restored !== undefined ? <button className="primary-btn" onClick={() => record(restored)}>
+          Continue lesson
+        </button> : <MultipleChoiceCard key={key(current)} card={{
           id: key(current), deck_id: topic.id, concept_id: lesson.key, question: current.question,
           answer: [current.correct_option, current.explanation, '[Java reference](' + current.source + ')'].join('\n\n'),
           distractors: current.distractors, card_type: 'multiple_choice', interval: 0, repetitions: 0, ease_factor: 2.5, next_review: '',
-        }} onResult={record} onSkip={() => setPosition(p => p + 1)} />
+        }} disabled={!data || saving || !!pending}
+          onAnswer={correct => {
+            if (!data || pending || savedDate) return;
+            void submit(lessonIntent(data.project.id, topic, lesson, current,
+              { id: newReviewId(), correct, created_at: new Date().toISOString() }));
+          }}
+          onResult={record} onSkip={() => setPosition(p => p + 1)} />}
       </section> : <section className="pathway-topic" role="status">
         <h2>Lesson finished</h2><p>{session.filter(Boolean).length} of {session.length} correct this time.</p>
         <h3>Try it from memory</h3><p>{topic.task}</p>

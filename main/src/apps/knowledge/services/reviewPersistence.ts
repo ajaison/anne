@@ -1,4 +1,6 @@
 import { supabase } from './supabase';
+import { saveChoice, studyIntent } from './choiceReview';
+import { sendChoice, MissingChoiceMigration } from './choicePersistence';
 import { db } from './db';
 import { createReviewSaver, newReviewId, matchesReviewHistory, type ReviewAttempt } from './reviewSaver';
 import { parseStudyMode } from './studyModes';
@@ -32,6 +34,18 @@ export const makeReviewSaver = (deckId: string) => createReviewSaver({
     else sessionStorage.removeItem(storageKey(deckId));
   },
   saveStats: async attempt => {
+    if (attempt.card.concept_id && attempt.result.mode === 'multiple_choice' &&
+        attempt.result.attempts === 1 && attempt.rating === (attempt.result.correct ? 'good' : 'again')) {
+      try {
+        const saved = await saveChoice(sendChoice, studyIntent(attempt), attempt.card);
+        const { interval, repetitions, ease_factor, next_review } = saved.card;
+        attempt.stats = { interval, repetitions, ease_factor, next_review };
+        return 'withHistory' as const;
+      } catch (error) {
+        // Existing deck study stays available while the new function is being installed.
+        if (!(error instanceof MissingChoiceMigration)) throw error;
+      }
+    }
     const { data, error } = await supabase.from('cards').update(attempt.stats)
       .eq('id', attempt.card.id).select('id').single();
     if (error || !data) throw new Error(`Could not save the review schedule: ${error?.message ?? 'Card was not updated.'}`);

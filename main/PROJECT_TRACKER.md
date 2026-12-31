@@ -1,5 +1,15 @@
 # Project Anne - Development Tracker & AI Context
 
+## Learning interface
+
+Knowledge and Learning Progress share src/shared/LearningLayout.tsx and
+src/shared/learning.css. Both use a light reading surface even on devices
+set to dark mode. The navigation links Knowledge, Progress and Stats.
+Active study and timed reviews keep their own session controls. Java bars
+show question coverage or lesson position, never mastery. The project
+library offers mixed review and topic preview as separate actions.
+Keep styles scoped to learning routes. No scheduling or schema change.
+
 ## Unified Java pathway and automatic activity
 
 Both /knowledge/java (including saved lesson links) and the Java project

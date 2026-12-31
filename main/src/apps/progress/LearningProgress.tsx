@@ -72,10 +72,9 @@ export default function LearningProgress() {
   const covered = topics.filter(topic => topic.coverage === 'covered').length;
   const applied = topics.filter(topic => topic.independent).length;
 
-  return <div className="learning-journal"><header className="topbar"><div className="topbar-inner">
-    <a className="brand" href="#overview"><span className="brand-mark">L.</span>Learning journal</a>
-    <nav aria-label="Journal sections"><a href="#overview">Overview</a><a href="#study-plan">Study plan</a><a href="#roadmap">Roadmap</a><a href="#habits">Habits</a></nav>
-    <Link className="all-apps" to="/">← All apps</Link></div></header>
+  return <div className="learning-journal"><nav className="journal-links" aria-label="Journal sections">
+    <a href="#overview">Overview</a><a href="#study-plan">Study plan</a><a href="#roadmap">Roadmap</a><a href="#habits">Habits</a>
+  </nav>
     <main className="page"><div className="intro" id="overview"><h1>Learning progress</h1><div className="updated">Study notes · {data.updated}<button onClick={()=>window.location.reload()}>Refresh</button></div></div>
     <div className="hero-grid"><section className="goal-card panel"><h2>The goal</h2><p className="goal-text">{data.goal}</p><div className="tags">{tracks.map(t=><span key={t}>{t}</span>)}</div></section>
     <section className="next-card"><div className="section-kicker">NEXT SESSION · {data.next.track}</div><h2>{data.next.skill}</h2><p>{data.next.action}</p>

@@ -118,7 +118,7 @@ const StudySession = () => {
             const data = await loadMixedStudyData();
             decks = data.decks;
             queue = mixedStudyQueue(data);
-            title = 'Mixed subjects · 15-minute review';
+            title = 'Mixed review';
           } else {
             const pathway = getPathway(pathwayId);
             if (!pathway || !projectId) throw new Error('This pathway could not be found.');
@@ -142,7 +142,7 @@ const StudySession = () => {
           setDailyDecks(decks);
           setDailyTitle(title);
           setDailyNote(pending.length ? 'Finish saving your restored reviews before continuing today’s session.' :
-            `${queue.dueCount} due reviews · ${queue.newCount} new questions${queue.remainingDue ? ` · ${queue.remainingDue} more reviews remain` : ''}${mixed ? ' · Up to 20 questions; the queue may finish before 15 minutes.' : ''}`);
+            `${queue.dueCount} due · ${queue.newCount} new${queue.remainingDue ? ` · ${queue.remainingDue} more due` : ''}`);
           setPendingReview(pending[0]);
           if (pending.length) setSaveError('An unfinished review was restored. Retry to save its original result.');
           setCards(sessionCards);
@@ -393,16 +393,18 @@ const StudySession = () => {
       </AnimatePresence>
 
       {/* Mode badge */}
-      {daily && <div className="study-save-notice">
-        <strong>{dailyTitle}</strong><p>{dailyNote}</p>
-        <p>Topic: {dailyDecks.find(deck => deck.id === activeCard.deck_id)?.name ?? 'Restored review'}</p>
+      {daily && <div className="review-context">
+        <div><strong>{dailyTitle}</strong><p>{dailyNote}</p></div>
         {timedReview && <button className="close-btn" disabled={saving || !!pendingReview} onClick={() => setFinished(true)}>Finish review</button>}
       </div>}
-      <div className="study-mode-badge">
-        {currentMode === 'multiple_choice' && '🎯 Multiple Choice'}
-        {currentMode === 'fill_blank' && '✏️ Fill in the Blank'}
-        {currentMode === 'type_answer' && '⌨️ Type Answer'}
-        {currentMode === 'classic' && '🃏 Classic'}
+      <div className="review-heading">
+        <h1>{daily ? dailyDecks.find(deck => deck.id === activeCard.deck_id)?.name ?? 'Restored review' : deck?.name}</h1>
+        <div className="study-mode-badge">
+        {currentMode === 'multiple_choice' && 'Multiple Choice'}
+        {currentMode === 'fill_blank' && 'Fill in the Blank'}
+        {currentMode === 'type_answer' && 'Type Answer'}
+        {currentMode === 'classic' && 'Classic'}
+        </div>
       </div>
 
       {!online && (

@@ -34,11 +34,11 @@ const CopyableCodeBlock = ({ code, language }: { code: string; language: string 
         language={language}
         PreTag="div"
         showLineNumbers={true}
-        lineNumberStyle={{ color: '#4a5568', fontSize: '0.8em', minWidth: '2.5em' }}
+        lineNumberStyle={{ color: '#a9b9b2', fontSize: '0.8em', minWidth: '2.5em' }}
         customStyle={{
           margin: 0,
           borderRadius: '0 0 10px 10px',
-          fontSize: '0.92rem',
+          fontSize: '1rem',
           lineHeight: '1.6',
           fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
         }}

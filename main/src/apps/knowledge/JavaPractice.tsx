@@ -180,12 +180,11 @@ function PracticePage({ data, waiting, notice, retry, setup, busy, merge }: {
   }
   const dueDeck = summaries.find(t => t.summary.dueQuestions)?.decks.find(d =>
     data && summarizeTopic([d], data.concepts, data.cards, data.reviews).dueQuestions);
-  return <div className="knowledge-container java-practice">
+  return <div className={`knowledge-container java-practice${lesson ? ' lesson-page' : ''}`}>
     <header className="knowledge-header">
       <div className="header-top pathway-nav">
         <Link className="back-button" to={back}><ArrowLeft size={18}/>{lesson ? 'Lessons' : topic ? 'All topics' : 'Knowledge'}</Link>
         {id && !topic && <Link className="back-button" to={'/knowledge/project/' + id}>Manage decks</Link>}
-        <Link className="back-button" to="/progress">Learning progress</Link>
       </div>
       <p className="pathway-eyebrow">{lesson ? topic?.title : topic ? pathway.title : data?.project.name ?? 'Knowledge'}</p>
       <h1>{lesson?.title ?? topic?.title ?? pathway.title}</h1>
@@ -212,7 +211,7 @@ function PracticePage({ data, waiting, notice, retry, setup, busy, merge }: {
           <div><strong>{summaries.reduce((n,t) => n+t.attempted.size, 0)} / {topics.reduce((n,t) => n+t.count, 0)}</strong><span>Lesson questions attempted</span></div>
           <div><strong>{queue ? queue.dueCount + queue.remainingDue : '—'}</strong><span>Reviews due</span></div>
         </section>
-        {queue && <section className="pathway-topic">
+        {queue && <section className="pathway-topic schedule-panel">
           <h2>Scheduled practice</h2>
           <p>{queue.cards.length ? `Next session · ${queue.dueCount} due and ${queue.newCount} new` : 'No scheduled questions ready. Choose a lesson below.'}</p>
           <div className="pathway-actions">
@@ -220,9 +219,10 @@ function PracticePage({ data, waiting, notice, retry, setup, busy, merge }: {
             <Link className="study-btn" to={home + '/study?duration=15'}>15-minute review</Link>
             {dueDeck && <Link className="back-button" to={topicUrl(dueDeck.id, pathway.id)}>Open next due topic</Link>}
           </div>
-          <p>Lessons and Study today share a review schedule. Each question counts once toward coverage, including earlier attempts on this device.</p>
+
         </section>}
         <details className="pathway-topic"><summary>How to plan a Java hour</summary>
+          <p>Lessons and Study today share a review schedule. Coverage counts each question once, including earlier attempts on this device.</p>
           <p>Spend 15 minutes on due reviews, 20 on a new lesson, 20 writing a small program from memory and 5 recording what surprised you. Revisit a missed rule next week with different inputs.</p>
           <p>Keep the four-hour weekly goal flexible. Use one Java hour, two frontend hours and one hour for review or workplace practice. Add sessions in the study calendar.</p>
         </details>
@@ -231,6 +231,7 @@ function PracticePage({ data, waiting, notice, retry, setup, busy, merge }: {
           {summaries.map((t,i) => t.section === section && <article key={t.id} className="pathway-topic">
             <div className="pathway-topic-heading"><span className="pathway-topic-number">{i+1}</span><h3>{t.title}</h3></div>
             <p>{t.lessons.length} lessons · {t.attempted.size} of {t.count} attempted</p>
+            <progress aria-label={t.title + ' questions attempted'} value={t.attempted.size} max={t.count} />
             {!!t.decks.length && <p>{t.summary.dueQuestions} due · {t.summary.practisedConcepts} of {t.summary.concepts} deck concepts practised{t.summary.lastPractised && ' · Last reviewed ' + new Date(t.summary.lastPractised).toLocaleDateString()}</p>}
             <Link className="pathway-open" to={home + '?topic=' + t.id}>Explore lessons <ArrowRight size={16}/></Link>
           </article>)}</div></section>)}
@@ -248,14 +249,19 @@ function PracticePage({ data, waiting, notice, retry, setup, busy, merge }: {
           const next = remaining[0];
           const done = item.cards.length - remaining.length;
           return <article className="pathway-topic" key={item.key}><h3>{item.title}</h3>
-            <p>{item.objective}</p><p>{done} of {item.cards.length} attempted</p>
+            <p>{item.objective}</p>
+            <div className="lesson-coverage">{done} of {item.cards.length} attempted
+              <progress aria-label={item.title + ' questions attempted'} value={done} max={item.cards.length}/>
+            </div>
             <Link className="pathway-open" to={url + '&start=' + (next ?? item.cards[0]).key}>
               {next ? done ? 'Resume' : 'Start lesson' : 'Practise again'} <ArrowRight size={16}/></Link>
           </article>;
         })}</div>
         <article className="pathway-topic"><h3>Try it from memory</h3><p>{topic.task}</p></article>
       </> : current ? <section className="pathway-topic java-exercise">
-        <p>Question {start + position + 1} of {cards.length}</p>
+        <div className="lesson-status">Question {start + position + 1} of {cards.length}
+          <progress aria-label="Lesson position" value={start + position + 1} max={cards.length}/>
+        </div>
         <p className="pathway-note" role="status">{savedDate ? 'Saved · Next review ' + savedDate :
           data && !pending ? 'Choosing an answer saves it to your Java project.' : ''}</p>
         {restored !== undefined ? <button className="primary-btn" onClick={() => record(restored)}>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Plus, Folder, Search, Loader, Trash2 } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, Plus, Folder, Timer, Telescope, Route, Search, Loader, Trash2 } from 'lucide-react';
 import { fetchProjects, createProject, deleteProject } from './services/supabase';
 import type { Project } from './types';
 import { pathwayForProject } from './curricula/pathways';
@@ -71,38 +71,45 @@ const KnowledgeApp = () => {
         'java 27 pathway'.includes(searchQuery.trim().toLowerCase());
 
     return (
-        <div className="knowledge-container">
+        <div className="knowledge-container library-home">
             <header className="knowledge-header">
-                <div className="header-top">
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-                        <button className="back-button" onClick={() => navigate('/')}>
-                            <ArrowLeft size={20} /> Back to Hub
-                        </button>
-                        <button className="back-button" onClick={() => navigate('/knowledge/stats')}>
-                            Stats Hub
-                        </button>
-                        <button className="back-button" onClick={() => navigate('/progress')}>Learning progress</button>
-                        <button className="back-button" onClick={() => navigate('/knowledge/review?duration=15')}>
-                            15-minute review
-                        </button>
-                        <button className="back-button" onClick={() => navigate('/knowledge/prelearn')}>
-                            10-minute preview
-                        </button>
-                    </div>
+                <h1>Knowledge hub</h1>
+                <div className="practice-options">
+                    <Link to="/knowledge/review?duration=15">
+                        <span><Timer size={18}/>15 min</span>
+                        <strong>Mixed review <ArrowRight/></strong>
+                        <small>Revisit questions across your projects.</small>
+                        <svg className="review-art" viewBox="0 0 172 144" fill="none" aria-hidden="true">
+                          <g transform="rotate(-19 88 100)">
+                            <rect x="20" y="23" width="90" height="117" rx="12" fill="#80af94"/>
+                          </g>
+                          <rect x="44" y="17" width="90" height="117" rx="12" fill="#c0dfad"/>
+                          <g transform="rotate(14 101 79)">
+                            <rect x="59" y="17" width="90" height="117" rx="12" fill="#f6f6e9"/>
+                            <circle cx="104" cy="59" r="22" fill="#d4e9c9"/>
+                            <path d="m94 59 7 7 14-15M80 96h48m-48 11h31" stroke="#33624d" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
+                          </g>
+                        </svg>
+                    </Link>
+                    <Link to="/knowledge/prelearn">
+                        <span><Telescope size={18}/>10 min</span>
+                        <strong>Topic preview <ArrowRight/></strong>
+                        <small>Try a topic without changing your schedule.</small>
+                    </Link>
+                </div>
+                <div className="library-toolbar">
+                    <h2>Projects</h2>
                     <div className="search-bar">
                         <Search size={18} className="search-icon" />
                         <input 
                             type="text" 
-                            placeholder="Search projects..." 
+                            placeholder="Search projects" aria-label="Search projects"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                         />
                     </div>
-                </div>
-                <div className="header-bottom">
-                    <h1>Your Knowledge Hub</h1>
                     <button className="add-project-btn" onClick={() => setIsCreating(true)}>
-                        <Plus size={20} /> New Project
+                        <Plus size={20} /> New project
                     </button>
                 </div>
             </header>
@@ -144,33 +151,27 @@ const KnowledgeApp = () => {
                             <span className="project-info"><strong>Java 27 pathway</strong></span>
                             <span className="deck-tag">Explore lessons</span>
                         </button>}
-                        {filteredProjects.map(project => (
-                            <div 
-                                key={project.id} 
-                                className="project-card"
-                                onClick={() => {
-                                    const pathway = pathwayForProject(project.name);
-                                    navigate(`/knowledge/project/${project.id}${pathway ? `/pathway/${pathway.id}` : ''}`);
-                                }}
-                            >
-                                <Folder className="project-icon" size={24} />
+                        {filteredProjects.map(project => {
+                            const pathway = pathwayForProject(project.name);
+                            return <article key={project.id} className="project-card">
+                                {pathway ? <Route className="project-icon"/> : <Folder className="project-icon"/>}
                                 <div className="project-info">
-                                    <h3>{project.name}</h3>
-                                    <p>{project.description || "No description provided."}</p>
+                                    <h3><Link to={`/knowledge/project/${project.id}${pathway ? '/pathway/' + pathway.id : ''}`}>{project.name}<ArrowRight size={19}/></Link></h3>
+                                    {project.description && <p>{project.description}</p>}
                                 </div>
                                 <div className="card-footer">
-                                    {pathwayForProject(project.name) && <span className="deck-tag">Learning pathway</span>}
+                                    {pathway && <span className="deck-tag">Learning pathway</span>}
                                     <span className="date-badge">Created {new Date(project.created_at).toLocaleDateString()}</span>
                                     <button 
                                         className="delete-card-btn" 
                                         onClick={(e) => handleDeleteProject(e, project.id)}
-                                        title="Delete Project"
+                                        title="Delete Project" aria-label={`Delete ${project.name}`}
                                     >
                                         <Trash2 size={16} />
                                     </button>
                                 </div>
-                            </div>
-                        ))}
+                            </article>;
+                        })}
                     </div>
                 ) : (
                     <div className="empty-state">

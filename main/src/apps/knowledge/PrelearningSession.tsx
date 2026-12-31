@@ -97,10 +97,10 @@ export default function PrelearningSession() {
     return () => { cancelled = true; };
   }, [finished, queue]);
 
-  return <div className="knowledge-container"><main className="knowledge-content">
+  return <div className="knowledge-container preview-page"><main className="knowledge-content">
     <button className="back-button" onClick={() => navigate('/knowledge')}>← Back to knowledge</button>
     <h1>10-minute topic preview</h1>
-    <p>Explore what you already think. It is fine to be wrong: answers reveal explanations and are saved as preview evidence. They do not change review schedules.</p>
+    <p>Choose a topic and try a few questions. Preview answers are saved separately and leave your review schedule unchanged.</p>
     {error && <p role="alert">{error}</p>}
     {!data && !error && <p>Loading topics…</p>}
     {data && !queue && <div>

@@ -1,5 +1,20 @@
 # Project Anne - Development Tracker & AI Context
 
+## Methods and January study plan
+
+The current library has 438 questions across 63 lessons. [Methods and scope](cards/pathways/coverage/java_methods.md)
+now contains 100 questions across nine lessons, including the original nine cards.
+The optional cumulative SQL file is supabase/seeds/java_methods.sql. No live
+import or mastery claim. Next depth topic is Arrays after learner feedback.
+
+The study calendar supports week navigation and eight editable one-hour sessions
+at 07:00 local time from 11 to 24 January 2027. Monday and Friday cover frontend,
+Wednesday covers Java and Saturday revisits Java independently. The agenda
+uses browser storage, preserves exact time conflicts and records the plan on
+first edit so removed sessions stay removed. The next weeks remain flexible.
+Focused tests, targeted lint and production build passed. Desktop and phone
+interaction still need user feedback.
+
 ## Latest Java practice update
 
 The user requested questions across the entire pathway and local practice

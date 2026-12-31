@@ -58,7 +58,7 @@ depth-2 JSON import failure was reported; subsequent success was not separately 
 | --- | --- | --- | --- |
 | 1 | types | Types, variables and operators | Depth batches 1/2 supplied: 9 concepts / 96 cumulative cards; incomplete; import/practice pending |
 | 2 | control-flow | Control flow | Active: depth batch 2 supplied, 9 concepts / 134 cumulative cards; progression update adds 30 introductory cards and explicit teaching order; incomplete; import/practice pending |
-| 3 | methods | Methods and scope | Introductory set · 3 concepts / 9 cards · import pending |
+| 3 | methods | Methods and scope | [Depth set](cards/pathways/coverage/java_methods.md) · 9 concepts / 100 cards · import pending |
 | 4 | arrays | Arrays | Introductory set · 3 concepts / 9 cards · import pending |
 | 5 | strings | Strings and text | Introductory set · 3 concepts / 9 cards · import pending |
 | 6 | objects | Classes and interfaces | Introductory set · 3 concepts / 9 cards · import pending |
@@ -75,8 +75,8 @@ depth-2 JSON import failure was reported; subsequent success was not separately 
 Current handoff supersedes earlier next-batch suggestions. All 15 topics have
 local exercises at /knowledge/java. See [Java practice plan](cards/pathways/coverage/java_core.md)
 for the sequence, gaps, tests and optional scheduled-review import. Next deepen
-Methods and scope using the existing concept keys. The 347 local questions
-include 117 new questions for topics 3–15. No live import has been verified.
+Arrays using existing keys. The library has 438 questions. Count java_methods.json
+once in place of the original nine Methods cards. No live import has been verified.
 
 Maintain a per-topic coverage file under `cards/pathways/coverage/` when starting
 that topic. Record concept keys, objectives, relevant subrules/edge cases, source

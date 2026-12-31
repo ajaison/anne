@@ -1,9 +1,11 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const pack = JSON.parse(readFileSync(new URL('../cards/pathways/java_core_3_15.json', import.meta.url), 'utf8'));
+const methods = process.argv.includes('--methods');
+const name = methods ? 'java_methods' : 'java_core_3_15';
+const pack = JSON.parse(readFileSync(new URL('../cards/pathways/' + name + '.json', import.meta.url), 'utf8'));
 const payload = JSON.stringify(pack, (key, value) => ['verification','task'].includes(key) ? undefined : value, 2);
 if (payload.includes('$java_pack$') || payload.includes('$seed$')) throw new Error('Reserved SQL delimiter in payload');
-const sql = `-- Anne Java topics 3–15. Requires concept tracking. Run the entire file.
+const sql = `-- Anne Java ${methods ? 'Methods and scope' : 'topics 3–15'}. Requires concept tracking. Run the entire file.
 -- Existing content, schedules and history are preserved. See requested_project_id below.
 BEGIN;
 SELECT pg_advisory_xact_lock(20261004, 12);
@@ -186,4 +188,4 @@ $seed$;
 SELECT current_setting('anne.java_core_added')::jsonb AS import_result;
 COMMIT;
 `;
-writeFileSync(new URL('../supabase/seeds/java_core_3_15.sql', import.meta.url), sql);
+writeFileSync(new URL('../supabase/seeds/' + name + '.sql', import.meta.url), sql);

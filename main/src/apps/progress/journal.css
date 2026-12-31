@@ -166,6 +166,12 @@ footer span:last-child{display:none}
 .learning-journal .habit-content p,.learning-journal .metric p,.learning-journal .side-copy {color:#56695c}
 
 .learning-journal .study-planner{padding:28px;margin:38px 0}
+.learning-journal .planner-weeks{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.learning-journal .planner-agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:8px;margin-top:16px}
+.learning-journal .planner-agenda button{background:white;color:#415a48;border:1px solid #dce6dc;text-align:left;padding:14px;border-radius:10px;cursor:pointer;font:12px/1.5 system-ui}
+.learning-journal .planner-agenda button[aria-pressed=true]{background:#eff6eb;border-color:#416d4c}
+.learning-journal .planner-agenda strong,.learning-journal .planner-agenda span,.learning-journal .session-focus a{display:block;color:#315b45;margin-bottom:5px}
+.learning-journal .session-focus a{font-size:12px;margin-top:8px}
 .learning-journal .planner-heading,.learning-journal .planner-calendar-head,.learning-journal .planner-day-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .learning-journal .planner-heading{align-items:flex-start;margin-bottom:24px}
 .learning-journal .planner-heading h2,.learning-journal .planner-day-heading h3{font-family:Georgia,serif;font-weight:400;color:#20372a;letter-spacing:-.5px;margin:0;font-size:28px}

@@ -4,7 +4,7 @@ Start at /knowledge/java. Choose any lesson and press Next Question after feedba
 
 ## Flexible weekly plan
 
-Keep the existing four hours. Plan two frontend hours, one Java hour and one flexible review or workplace hour. If Java needs extra time, use the flexible hour to work through a second lesson or retry a program with changed requirements. Only book the current week in the calendar.
+Keep the existing four hours. The calendar starts with two weeks from 11 January 2027. Plan two frontend hours, one Java hour and one flexible review or workplace hour. The first two Saturday reviews reinforce [Methods and scope](java_methods.md). Replan subsequent weeks after reviewing progress.
 
 In a Java hour spend 15 minutes on scheduled review, 20 on a lesson, 20 on an independent exercise and 5 logging time, a mistake and the next question. On a phone, trace a changed input and explain your prediction. Save actual coding for a keyboard. If no reviews are due, revisit last week's exercise from memory.
 
@@ -16,7 +16,7 @@ Use each row as a milestone. Repeat sessions until you can explain a changed exa
 | --- | --- | --- |
 | Types | Calculate totals in cents and handle overflow | Introductory ordering, literals, masks, conversions |
 | Control flow | Route requests with guards and switch | Repair loops, switch dominance and exhaustiveness |
-| Methods | Test a fee boundary with three inputs | Scope, recursion, overload ambiguity, varargs |
+| Methods | Test a fee boundary with three inputs | Generic inference, cross-package visibility and override restrictions |
 | Arrays | Copy a grid without sharing rows | Range copying, array equality, enhanced for |
 | Strings | Normalize a title with Unicode text | Text blocks, regex escaping, locale and formatting |
 | Classes | Inject a fake stock lookup | Composition, access, constructors, enums, sealed types |
@@ -34,7 +34,7 @@ Combine these exercises into an equipment request service. First calculate a fee
 
 ## Authoring and import
 
-The first two topics use their earlier sources. The new pack cards/pathways/java_core_3_15.json has 13 topics, three concepts per topic and three questions per concept. The pack itself records the stable keys, objectives, order, tasks and references. Keep the java-foundations-v1 UUID namespace for later expansions. All 13 topics are introductory. Extend Methods first, then Arrays, while revisiting the earlier gaps. Audit modules, annotations and reflection separately before claiming language-wide coverage.
+The first two topics use their earlier sources. The starter pack cards/pathways/java_core_3_15.json has 13 topics, three concepts per topic and three questions per concept. Methods now uses java_methods.json instead, with 100 cumulative cards. Keep the java-foundations-v1 UUID namespace for later expansions. Extend Arrays next, while revisiting the earlier gaps. Audit modules, annotations and reflection separately before claiming language-wide coverage.
 
 From main, regenerate with `node scripts/build-java-core-seed.mjs`. Run `node --experimental-strip-types --test tests/java-core.test.mjs` and `node scripts/verify-java-foundations.mjs --pack=cards/pathways/java_core_3_15.json` with JDK 27. The local baseline used JDK 25.0.2 with --baseline-release=21 for 54 runnable examples. The remaining 63 are conceptual or diagnostic choices.
 

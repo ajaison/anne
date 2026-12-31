@@ -8,6 +8,7 @@ import first from '../../../cards/pathways/java_types_depth_1.json';
 import second from '../../../cards/pathways/java_types_depth_2.json';
 import flow from '../../../cards/pathways/java_control_flow_curriculum.json';
 import core from '../../../cards/pathways/java_core_3_15.json';
+import methods from '../../../cards/pathways/java_methods.json';
 import './KnowledgeApp.css';
 import './PathwayView.css';
 import './JavaPractice.css';
@@ -24,7 +25,7 @@ for (const pack of [foundation, first, second]) {
   }
 }
 const topics = getPathway('java-core')!.topics.map(topic => {
-  const pack = core.topics.find(item => item.key === topic.id);
+  const pack = topic.id === 'methods' ? methods.topics[0] : core.topics.find(item => item.key === topic.id);
   const lessons: Lesson[] = topic.id === 'types' ? [...types.values()] :
     topic.id === 'control-flow' ? flow.topics[0].concepts : pack?.concepts ?? [];
   const task = pack?.task ?? (topic.id === 'types'

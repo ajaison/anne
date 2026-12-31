@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cardsForConcept, conceptEvidence, summarizeConcept } from '../src/apps/knowledge/services/conceptEvidence.ts';
+import { cardsForConcept, conceptEvidence, nextConceptReview, summarizeConcept } from '../src/apps/knowledge/services/conceptEvidence.ts';
 import { createReviewSaver, matchesReviewHistory } from '../src/apps/knowledge/services/reviewSaver.ts';
 
 const card = { id: 'question-a', deck_id: 'deck', concept_id: 'concept-a',
@@ -8,6 +8,19 @@ const card = { id: 'question-a', deck_id: 'deck', concept_id: 'concept-a',
   next_review: '2026-10-04T08:00:00Z', card_type: 'multiple_choice' };
 const result = { card, correct: true, attempts: 1, mode: 'multiple_choice', rating: 'good' };
 const attempt = { id: 'review', card, result, rating: 'good', created_at: '2026-10-04T08:00:00Z' };
+
+test('next review ignores unseen cards, missing dates and history for removed questions', () => {
+  assert.equal(nextConceptReview([card, { ...card, repetitions: 1, next_review: 'invalid' }],
+    [{ card_id: 'other' }]), null);
+});
+
+test('next review picks the earliest saved date including misses and overdue cards', () => {
+  const later = { ...card, id: 'later', repetitions: 1, next_review: '2026-10-06T08:00:00Z' };
+  assert.equal(nextConceptReview([card, later], []).getTime(), Date.parse(later.next_review));
+  for (const review of [{ exercise_id: card.id }, { card_id: card.id }]) {
+    assert.equal(nextConceptReview([later, card], [review]).getTime(), Date.parse(card.next_review));
+  }
+});
 
 test('concept practice excludes unlinked and other-concept questions without changing deck study', () => {
   const cards = [card, { ...card, id: 'b', concept_id: 'concept-b' }, { ...card, id: 'c', concept_id: null }];

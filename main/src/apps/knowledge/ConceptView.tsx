@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Play } from 'lucide-react';
 import { loadConceptTopic } from './services/concepts';
-import { summarizeConcept } from './services/conceptEvidence';
+import { nextConceptReview, summarizeConcept } from './services/conceptEvidence';
 import { choiceProblem } from './services/multipleChoice';
 import { practiceUrl, topicUrl } from './curricula/pathways';
 import './KnowledgeApp.css';
@@ -41,6 +41,7 @@ const ConceptView = () => {
   const ready = questions.filter(card => card.card_type === 'multiple_choice' && !choiceProblem(card.answer, card.distractors));
   const history = data?.reviews.filter(review => review.concept_id === conceptId)
     .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)) ?? [];
+  const nextReview = nextConceptReview(ready, history);
 
   return <div className="knowledge-container">
     <header className="knowledge-header">
@@ -59,6 +60,11 @@ const ConceptView = () => {
             <div><dt>Correct on first choice</dt><dd>{evidence.choiceReviews ? `${evidence.correctFirst} / ${evidence.choiceReviews} reviews` : 'No results yet'}</dd></div>
             <div><dt>Different questions practised</dt><dd>{evidence.distinctQuestions}</dd></div>
             <div><dt>Last practised</dt><dd>{evidence.lastPractised ? new Date(evidence.lastPractised).toLocaleString() : 'Not practised yet'}</dd></div>
+            <div><dt>Next review</dt><dd>
+              {nextReview ? <time dateTime={nextReview.toISOString()}>
+                {nextReview.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}
+              </time> : 'No review scheduled'}
+            </dd></div>
           </dl>
           {ready.length ? <Link className="study-btn" to={practiceUrl(deckId!, concept.id, pathwayId, true)}><Play size={18} /> Practice concept</Link>
             : <p>Link a prepared multiple-choice question on the topic page to start practising.</p>}

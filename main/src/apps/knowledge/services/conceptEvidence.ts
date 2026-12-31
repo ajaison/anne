@@ -13,6 +13,18 @@ export const conceptEvidence = (attempt: ReviewAttempt) => ({
 export const cardsForConcept = (cards: Card[], conceptId: string | null) =>
   conceptId ? cards.filter(card => card.concept_id === conceptId) : cards;
 
+/** Use the same reviewed-card rule as Study today. A miss resets repetitions to zero. */
+export function nextConceptReview(ready: Card[], history: ConceptReview[]) {
+  const reviewed = new Set(history.map(row => row.exercise_id ?? row.card_id));
+  let earliest = Infinity;
+  for (const card of ready) {
+    if (!(card.repetitions > 0 || reviewed.has(card.id))) continue;
+    const date = Date.parse(card.next_review);
+    if (date < earliest) earliest = date;
+  }
+  return Number.isFinite(earliest) ? new Date(earliest) : null;
+}
+
 /** Recognition evidence only; old ratings and other grading modes are excluded. */
 export const summarizeConcept = (conceptId: string, reviews: ConceptReview[]) => {
   const linked = reviews.filter(review => review.concept_id === conceptId);

@@ -42,10 +42,10 @@ open, focus, visibility return and reconnect. The personal vault is shared.
 
 Local validation covered 438 questions in disposable PostgreSQL, seed
 compatibility, retries, stale schedules, 51 focused tests, build and lint.
-Live migration and device acceptance pending. Answer a new Methods question
-on desktop and wait for Saved. Reopen the project on mobile and verify Resume,
-last practice and Learning Progress. Check that a miss returns tomorrow in
-Study today and Next Question adds no second review.
+The learner ran the migration. Desktop verification confirmed a first correct
+Methods answer, Resume, Learning Progress and the saved one-day interval.
+Concept history shows the earliest saved review among prepared, practised
+questions in local time, including overdue reviews. Mobile acceptance pending.
 
 ## Methods and January study plan
 

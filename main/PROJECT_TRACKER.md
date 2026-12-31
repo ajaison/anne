@@ -1,5 +1,22 @@
 # Project Anne - Development Tracker & AI Context
 
+## Latest Java practice update
+
+The user requested questions across the entire pathway and local practice
+without developer setup. Knowledge and the Java pathway now link to
+/knowledge/java. The lazy-loaded library combines 96 Types, 134 Control flow
+and 117 introductory questions across topics 3–15. All 57 lessons have
+multiple-choice feedback. Browser-local attempts support resume and stay
+separate from scheduled and preview history. No live database change was made.
+
+[Java practice plan](cards/pathways/coverage/java_core.md) keeps the existing
+four-hour weekly goal. It maps each topic to a program and remaining gaps.
+Next deepen Methods and scope. The new SQL is optional for scheduled review.
+Build, targeted lint and content checks passed. All 54 new executable examples
+passed a Java 21 baseline on JDK 25. Java 27 execution, SQL execution and
+desktop/mobile acceptance are pending. The Control flow progression test now
+regenerates its SQL in a temporary directory to preserve local edits.
+
 This file serves as a comprehensive guide and long-term context tracker for "Project Anne". It is specifically designed to get new AI coding sessions quickly up to speed on what we are building, where everything is located, and what the roadmap looks like.
 
 ## Current priority — updated 2026-10-04

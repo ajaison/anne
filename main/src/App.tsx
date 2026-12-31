@@ -1,4 +1,5 @@
 import LearningProgress from './apps/progress/LearningProgress';
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AppUnlock from './apps/hub/AppUnlock';
 import HubDashboard from './apps/hub/HubDashboard';
@@ -13,6 +14,8 @@ import StudySession from './apps/knowledge/StudySession';
 import PrelearningSession from './apps/knowledge/PrelearningSession';
 import StatsView from './apps/knowledge/StatsView';
 
+const JavaPractice = lazy(() => import('./apps/knowledge/JavaPractice'));
+
 const App = () => {
   return (
     <Router>
@@ -23,6 +26,7 @@ const App = () => {
 
         {/* Knowledge App Routes */}
         <Route path="/knowledge" element={<KnowledgeApp />} />
+        <Route path="/knowledge/java" element={<Suspense fallback={<p>Loading Java practice…</p>}><JavaPractice /></Suspense>} />
         <Route path="/knowledge/review" element={<StudySession />} />
         <Route path="/knowledge/prelearn" element={<PrelearningSession />} />
         <Route path="/knowledge/project/:projectId" element={<ProjectView />} />

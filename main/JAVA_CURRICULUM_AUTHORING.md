@@ -58,19 +58,25 @@ depth-2 JSON import failure was reported; subsequent success was not separately 
 | --- | --- | --- | --- |
 | 1 | types | Types, variables and operators | Depth batches 1/2 supplied: 9 concepts / 96 cumulative cards; incomplete; import/practice pending |
 | 2 | control-flow | Control flow | Active: depth batch 2 supplied, 9 concepts / 134 cumulative cards; progression update adds 30 introductory cards and explicit teaching order; incomplete; import/practice pending |
-| 3 | methods | Methods and scope | Not authored in this pathway seed workflow |
-| 4 | arrays | Arrays | Not authored in this workflow; legacy pack exists |
-| 5 | strings | Strings and text | Not authored in this workflow; legacy pack exists |
-| 6 | objects | Classes and interfaces | Not authored in this pathway seed workflow |
-| 7 | exceptions | Exceptions | Not authored in this pathway seed workflow |
-| 8 | generics | Generics | Not authored in this pathway seed workflow |
-| 9 | collections | Collections | Four-card pilot only; full coverage outstanding |
-| 10 | lambdas | Lambdas and functional interfaces | Not authored in this pathway seed workflow |
-| 11 | streams | Streams | Not authored in this pathway seed workflow |
-| 12 | date-time | Date and time | Not authored in this pathway seed workflow |
-| 13 | io | I/O and resource management | Not authored in this pathway seed workflow |
-| 14 | concurrency | Concurrency | Not authored in this pathway seed workflow |
-| 15 | jvm | JVM and memory | Not authored in this pathway seed workflow |
+| 3 | methods | Methods and scope | Introductory set · 3 concepts / 9 cards · import pending |
+| 4 | arrays | Arrays | Introductory set · 3 concepts / 9 cards · import pending |
+| 5 | strings | Strings and text | Introductory set · 3 concepts / 9 cards · import pending |
+| 6 | objects | Classes and interfaces | Introductory set · 3 concepts / 9 cards · import pending |
+| 7 | exceptions | Exceptions | Introductory set · 3 concepts / 9 cards · import pending |
+| 8 | generics | Generics | Introductory set · 3 concepts / 9 cards · import pending |
+| 9 | collections | Collections | Introductory set · 3 concepts / 9 cards · import pending |
+| 10 | lambdas | Lambdas and functional interfaces | Introductory set · 3 concepts / 9 cards · import pending |
+| 11 | streams | Streams | Introductory set · 3 concepts / 9 cards · import pending |
+| 12 | date-time | Date and time | Introductory set · 3 concepts / 9 cards · import pending |
+| 13 | io | I/O and resource management | Introductory set · 3 concepts / 9 cards · import pending |
+| 14 | concurrency | Concurrency | Introductory set · 3 concepts / 9 cards · import pending |
+| 15 | jvm | JVM and memory | Introductory set · 3 concepts / 9 cards · import pending |
+
+Current handoff supersedes earlier next-batch suggestions. All 15 topics have
+local exercises at /knowledge/java. See [Java practice plan](cards/pathways/coverage/java_core.md)
+for the sequence, gaps, tests and optional scheduled-review import. Next deepen
+Methods and scope using the existing concept keys. The 347 local questions
+include 117 new questions for topics 3–15. No live import has been verified.
 
 Maintain a per-topic coverage file under `cards/pathways/coverage/` when starting
 that topic. Record concept keys, objectives, relevant subrules/edge cases, source

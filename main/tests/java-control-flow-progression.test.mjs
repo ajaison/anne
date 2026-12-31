@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { parseCardImport } from '../src/apps/knowledge/services/cardImport.ts';
 import { authoredChoices, splitChoiceAnswer } from '../src/apps/knowledge/services/multipleChoice.ts';
@@ -61,15 +63,24 @@ test('introductory MC parses in the app with source feedback, plausible choices 
   }
 });
 
-test('repeatable SQL adds only new cards and changes only guarded curriculum metadata on existing records', () => {
+test('repeatable SQL adds only new cards and changes only guarded curriculum metadata on existing records', context => {
+  const cwd = mkdtempSync(join(tmpdir(), 'anne-progression-'));
+  context.after(() => rmSync(cwd, { recursive: true, force: true }));
+  for (const dir of ['scripts', 'cards/pathways', 'supabase/seeds']) mkdirSync(join(cwd, dir), { recursive: true });
+  for (const path of ['scripts/build-java-control-flow-seed.mjs', 'cards/pathways/java_control_flow_progression_1.json',
+    'cards/pathways/java_control_flow_sequence.json']) {
+    copyFileSync(new URL('../' + path, import.meta.url), join(cwd, path));
+  }
   const oldSql = names.map(n => read(`supabase/seeds/${n}.sql`));
   const before = read('supabase/seeds/java_control_flow_progression_1.sql');
   const generated = spawnSync(process.execPath, ['scripts/build-java-control-flow-seed.mjs',
     '--pack=cards/pathways/java_control_flow_progression_1.json', '--output=supabase/seeds/java_control_flow_progression_1.sql'],
-    { cwd: new URL('../', import.meta.url), encoding: 'utf8' });
+    { cwd, encoding: 'utf8' });
   assert.equal(generated.status, 0, generated.stderr);
-  const sql = read('supabase/seeds/java_control_flow_progression_1.sql');
-  assert.equal(before, sql);
+  const sql = readFileSync(join(cwd, 'supabase/seeds/java_control_flow_progression_1.sql'), 'utf8');
+  // Compare the entire transaction independently of the introductory comments.
+  assert.equal(before.slice(before.indexOf('BEGIN;')), sql.slice(sql.indexOf('BEGIN;')));
+  assert.equal(read('supabase/seeds/java_control_flow_progression_1.sql'), before);
   names.forEach((n, i) => assert.equal(read(`supabase/seeds/${n}.sql`), oldSql[i]));
   assert.deepEqual(entries(JSON.parse(sql.split('$java_pack$')[1])).map(e => e.id), fresh.map(e => e.id));
   assert.deepEqual(JSON.parse(sql.split('$learning_sequence$')[1]), sequence);

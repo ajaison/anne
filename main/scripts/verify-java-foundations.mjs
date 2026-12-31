@@ -14,7 +14,8 @@ const release = baselineArg ? Number(baselineArg.split('=')[1]) : pack.java_rele
 if (!Number.isInteger(release) || release < 21 || release > pack.java_release) throw new Error('Use a baseline release between 21 and the pack target release.');
 const directory = mkdtempSync(join(tmpdir(), 'anne-java-foundations-'));
 const checks = pack.topics.flatMap(topic => topic.concepts.flatMap(concept =>
-  concept.cards.map(card => ({ key: `${topic.key}/${concept.key}/${card.key}`, ...card.verification }))));
+  concept.cards.filter(card => card.is_code !== false || card.verification)
+    .map(card => ({ key: `${topic.key}/${concept.key}/${card.key}`, ...card.verification }))));
 const failures = [];
 const run = (command, args) => spawnSync(command, args, { encoding: 'utf8', timeout: 15000 });
 

@@ -78,6 +78,7 @@ const KnowledgeApp = () => {
                         <button className="back-button" onClick={() => navigate('/knowledge/stats')}>
                             Stats Hub
                         </button>
+                        <button className="back-button" onClick={() => navigate('/knowledge/java')}>Java practice</button>
                         <button className="back-button" onClick={() => navigate('/knowledge/review?duration=15')}>
                             15-minute review
                         </button>
